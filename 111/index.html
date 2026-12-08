@@ -117,6 +117,13 @@
       background: #0369a1;
     }
 
+    button.active-source {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
     .player-panel {
       display: none;
       margin-bottom: 22px;
@@ -150,6 +157,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .sources-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 16px;
+      background: #131c2e;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
     }
 
     .video-box {
@@ -353,6 +371,7 @@
         <div class="status-row">
           <span id="apiStatus" class="badge-status">กำลังเชื่อมต่อ API...</span>
           <span id="countStatus">0 รายการ</span>
+          <span id="syncStatus" class="card-meta"></span>
         </div>
       </div>
       <div class="controls">
@@ -372,10 +391,12 @@
         </div>
         <div class="player-actions">
           <button id="shareCurrentBtn" class="primary" type="button">คัดลอกลิงก์คู่นี้</button>
+          <button id="reloadEmbedBtn" type="button">รีโหลดภาพสตรีม</button>
           <button id="openExternalBtn" type="button">เปิดลิงก์ต้นทาง</button>
           <button id="closePlayerBtn" type="button">ปิดหน้าเล่น</button>
         </div>
       </div>
+      <div id="sourcesBar" class="sources-bar" style="display:none;"></div>
       <div id="videoBox" class="video-box"></div>
     </section>
 
@@ -387,8 +408,8 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const API_STREAMS = "https://api.ppv.st/api/streams";
-    const API_PING = "https://api.ppv.st/api/ping";
+    const API_BASE = "https://streamfree.top";
+    const API_STREAMS = `${API_BASE}/api/v1/streams`;
 
     const state = {
       streams: [],
@@ -396,12 +417,17 @@
       selectedCategory: "ทั้งหมด",
       searchQuery: "",
       activeStreamId: null,
-      fallbackDomain: "https://ppv.st"
+      activeSourceIndex: 0,
+      lastUpdatedAt: null,
+      kickoffTimer: null,
+      pollTimer: null,
+      triggeredKickoffs: new Set()
     };
 
     const el = {
       apiStatus: document.getElementById("apiStatus"),
       countStatus: document.getElementById("countStatus"),
+      syncStatus: document.getElementById("syncStatus"),
       searchInput: document.getElementById("searchInput"),
       refreshBtn: document.getElementById("refreshBtn"),
       rawToggleBtn: document.getElementById("rawToggleBtn"),
@@ -409,8 +435,10 @@
       playerPanel: document.getElementById("playerPanel"),
       playerTitle: document.getElementById("playerTitle"),
       playerMeta: document.getElementById("playerMeta"),
+      sourcesBar: document.getElementById("sourcesBar"),
       videoBox: document.getElementById("videoBox"),
       shareCurrentBtn: document.getElementById("shareCurrentBtn"),
+      reloadEmbedBtn: document.getElementById("reloadEmbedBtn"),
       openExternalBtn: document.getElementById("openExternalBtn"),
       closePlayerBtn: document.getElementById("closePlayerBtn"),
       messageBox: document.getElementById("messageBox"),
@@ -455,10 +483,19 @@
         .replace(/^-+|-+$/g, "");
     }
 
-    function formatUnixOrTime(val) {
-      if (!val) return "";
-      if (typeof val === "number") {
-        const ms = val < 1e12 ? val * 1000 : val;
+    function normalizeUrl(url) {
+      if (!url) return "";
+      const s = String(url).trim();
+      if (s.startsWith("//")) return "https:" + s;
+      if (s.startsWith("/")) return `${API_BASE}${s}`;
+      return s;
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "";
+      const num = Number(ts);
+      if (!isNaN(num) && num > 0) {
+        const ms = num < 1e12 ? num * 1000 : num;
         const d = new Date(ms);
         if (!isNaN(d.getTime())) {
           return d.toLocaleString("th-TH", {
@@ -469,131 +506,142 @@
           });
         }
       }
-      return String(val);
+      return String(ts);
     }
 
-    // เจาะเข้าไปดึงรายการสตรีมจริง ไม่ว่าจะซ้อนกี่ชั้น
-    function extractNestedStreams(raw) {
-      const results = [];
-
-      function pushItem(item, fallbackCat) {
-        if (!item || typeof item !== "object") return;
-        // ถ้า item เป็นกลุ่มหมวดหมู่ที่มี streams ข้างในอีกชั้น ให้แตกออกมา
-        if (Array.isArray(item.streams)) {
-          const groupCat = item.category || item.name || item.title || fallbackCat;
-          item.streams.forEach(sub => pushItem(sub, groupCat));
-          return;
-        }
-        results.push({ ...item, _resolvedCategory: item.category || item.cat || item.sport || fallbackCat || "ทั่วไป" });
-      }
-
-      if (Array.isArray(raw)) {
-        raw.forEach(entry => pushItem(entry, "ทั่วไป"));
-      } else if (raw && typeof raw === "object") {
-        if (Array.isArray(raw.streams)) {
-          raw.streams.forEach(entry => pushItem(entry, "ทั่วไป"));
-        } else if (Array.isArray(raw.data)) {
-          raw.data.forEach(entry => pushItem(entry, "ทั่วไป"));
-        } else {
-          for (const [key, val] of Object.entries(raw)) {
-            if (Array.isArray(val)) {
-              val.forEach(entry => pushItem(entry, key));
-            }
-          }
-        }
-      }
-
-      return results;
+    function toMs(ts) {
+      const num = Number(ts);
+      if (isNaN(num) || num <= 0) return null;
+      return num < 1e12 ? num * 1000 : num;
     }
 
-    function resolveStreamUrl(item, domainBase) {
-      const direct =
-        item.iframe ||
-        item.embed ||
-        item.embed_url ||
-        item.player_url ||
-        item.stream_url ||
-        item.url ||
-        item.link ||
-        item.m3u8 ||
-        item.hls ||
-        "";
+    function buildSources(item) {
+      const list = [];
+      const mainUrl =
+        normalizeUrl(item.iframe) ||
+        (item.stream_key
+          ? `${API_BASE}/embed/${encodeURIComponent(item.category || "live")}/${encodeURIComponent(item.stream_key)}`
+          : "");
 
-      if (direct) {
-        if (direct.startsWith("//")) return "https:" + direct;
-        if (direct.startsWith("/")) return domainBase.replace(/\/$/, "") + direct;
-        return direct;
+      if (mainUrl) {
+        list.push({
+          label: "ช่องหลัก",
+          url: mainUrl,
+          live: true
+        });
       }
 
-      // ถ้า API ให้มาเป็น uri_name หรือ slug (โครงสร้างมาตรฐานของ ppv.st)
-      const uri = item.uri_name || item.uri || item.slug || "";
-      if (uri) {
-        const cleanUri = String(uri).replace(/^\/+/, "");
-        return `${domainBase.replace(/\/$/, "")}/embed/${cleanUri}`;
+      if (Array.isArray(item.additional_sources)) {
+        item.additional_sources.forEach((src, i) => {
+          if (!src || typeof src !== "object") return;
+          const u = normalizeUrl(src.url || src.iframe);
+          if (!u) return;
+          const q = src.quality ? String(src.quality) : `สำรอง ${i + 1}`;
+          const isLive = src.live !== false;
+          list.push({
+            label: isLive ? `${q} (LIVE)` : q,
+            url: u,
+            live: isLive
+          });
+        });
       }
 
-      return "";
+      return list;
     }
 
-    function normalizeStreams(raw, domainBase) {
-      const flat = extractNestedStreams(raw);
+    function normalizeStreams(json) {
+      const rawList = Array.isArray(json)
+        ? json
+        : Array.isArray(json?.streams)
+        ? json.streams
+        : [];
 
-      return flat.map((item, idx) => {
-        const title =
-          item.name ||
-          item.title ||
-          item.match ||
-          item.event ||
-          item.label ||
-          item.uri_name ||
-          `Stream #${idx + 1}`;
-
-        const category = item._resolvedCategory || "ทั่วไป";
-        let poster = item.poster || item.thumbnail || item.image || item.img || item.banner || "";
-        if (poster.startsWith("//")) poster = "https:" + poster;
-        if (poster.startsWith("/")) poster = domainBase.replace(/\/$/, "") + poster;
-
-        const streamUrl = resolveStreamUrl(item, domainBase);
-        const id = String(item.id || item.uri_name || item.slug || `${slugify(title)}-${idx}`);
-        const isLive = item.always_live === 1 || item.live === true || item.status === "live" || item.live !== false;
+      return rawList.map((item, idx) => {
+        const streamKey = item.stream_key || item.slug || item.id || "";
+        const category = item.category || "ทั่วไป";
+        const title = item.name || item.title || streamKey || `Stream #${idx + 1}`;
+        const poster = normalizeUrl(item.thumbnail_url || item.poster || item.thumbnail || "");
+        const sources = buildSources(item);
+        const kickoffMs = toMs(item.match_timestamp);
+        const hasLiveSource = sources.some(s => s.live);
 
         const metaParts = [];
-        if (item.tag) metaParts.push(item.tag);
-        if (item.league && item.league !== category) metaParts.push(item.league);
-        const startStr = formatUnixOrTime(item.starts_at || item.start_time || item.time);
-        if (startStr) metaParts.push(startStr);
+        if (item.league) metaParts.push(item.league);
+        if (kickoffMs) metaParts.push(`เริ่ม ${formatTimestamp(item.match_timestamp)}`);
+        if (typeof item.viewers === "number") metaParts.push(`${item.viewers.toLocaleString()} ผู้ชม`);
 
         return {
-          id,
-          title,
-          category,
+          id: String(streamKey || `${slugify(title)}-${idx}`),
+          streamKey: String(streamKey),
+          title: String(title),
+          category: String(category),
           poster,
-          streamUrl,
-          isLive,
-          extra: metaParts.join(" • "),
-          raw: item
+          sources,
+          kickoffMs,
+          isLive: hasLiveSource,
+          extra: metaParts.join(" • ")
         };
       });
     }
 
-    async function fetchDomainMirror() {
-      try {
-        const res = await fetch(API_PING, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && Array.isArray(data.domains) && data.domains.length > 0) {
-          const d = data.domains[0];
-          state.fallbackDomain = d.startsWith("http") ? d : `https://${d}`;
+    // ตั้งเวลาอัปเดตให้เริ่มตรงกับ match_timestamp ของฝั่งเจ้าหลัก
+    function scheduleKickoffSync() {
+      clearTimeout(state.kickoffTimer);
+      const now = Date.now();
+
+      const activeStream = state.streams.find(s => s.id === state.activeStreamId);
+      const candidates = [];
+
+      if (activeStream && activeStream.kickoffMs && activeStream.kickoffMs > now) {
+        candidates.push(activeStream);
+      }
+
+      state.streams.forEach(s => {
+        if (s.kickoffMs && s.kickoffMs > now) {
+          candidates.push(s);
         }
-      } catch {}
+      });
+
+      candidates.sort((a, b) => a.kickoffMs - b.kickoffMs);
+      const nextEvent = candidates[0];
+
+      if (!nextEvent) {
+        const tStr = state.lastUpdatedAt
+          ? state.lastUpdatedAt.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+          : "-";
+        el.syncStatus.textContent = `อัปเดตล่าสุด ${tStr}`;
+        return;
+      }
+
+      const delayMs = Math.max(500, nextEvent.kickoffMs - now);
+      const targetTimeStr = new Date(nextEvent.kickoffMs).toLocaleTimeString("th-TH", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      el.syncStatus.textContent = `รอเริ่มคู่ถัดไป ${targetTimeStr} น.`;
+
+      state.kickoffTimer = setTimeout(async () => {
+        const key = `${nextEvent.id}-${nextEvent.kickoffMs}`;
+        state.triggeredKickoffs.add(key);
+        await fetchStreams({ silent: true });
+
+        // ถ้ากำลังเปิดดูคู่นี้อยู่ ให้รีโหลดตัวเล่นใหม่ทันทีเมื่อถึงเวลาเริ่มฉาย
+        if (state.activeStreamId === nextEvent.id) {
+          renderPlayerSource();
+          showToast(`เริ่มถ่ายทอดสด: ${nextEvent.title}`);
+        }
+      }, delayMs);
     }
 
-    async function fetchStreams() {
-      clearError();
-      el.apiStatus.textContent = "กำลังดึงข้อมูลจาก API...";
-      el.streamsContainer.innerHTML = `<div class="alert-box">กำลังโหลดรายการสตรีม...</div>`;
-
-      await fetchDomainMirror();
+    async function fetchStreams({ silent = false } = {}) {
+      if (!silent) {
+        clearError();
+        el.apiStatus.textContent = "กำลังดึงข้อมูลจาก API...";
+        if (state.streams.length === 0) {
+          el.streamsContainer.innerHTML = `<div class="alert-box">กำลังโหลดรายการสตรีม...</div>`;
+        }
+      }
 
       try {
         const res = await fetch(API_STREAMS, { cache: "no-store" });
@@ -603,9 +651,10 @@
         const json = await res.json();
         el.rawBox.textContent = JSON.stringify(json, null, 2);
 
-        const normalized = normalizeStreams(json, state.fallbackDomain);
-
+        const normalized = normalizeStreams(json);
         state.streams = normalized;
+        state.lastUpdatedAt = new Date();
+
         const catSet = new Set(["ทั้งหมด"]);
         normalized.forEach(s => catSet.add(s.category));
         state.categories = Array.from(catSet);
@@ -615,17 +664,26 @@
 
         el.apiStatus.textContent = `เชื่อมต่อสำเร็จ (${normalized.length} คู่)`;
         el.apiStatus.style.borderColor = "var(--success)";
+
         renderCategories();
         renderStreams();
-        openStreamFromUrl();
+        scheduleKickoffSync();
+
+        if (!state.activeStreamId) {
+          openStreamFromUrl();
+        }
       } catch (err) {
         el.apiStatus.textContent = "ดึงข้อมูลไม่สำเร็จ";
         el.apiStatus.style.borderColor = "var(--danger)";
-        el.streamsContainer.innerHTML = "";
-        showError(
-          "ไม่สามารถดึงข้อมูลจาก api.ppv.st ได้",
-          err && err.message ? err.message : String(err)
-        );
+        if (state.streams.length === 0) {
+          el.streamsContainer.innerHTML = "";
+        }
+        if (!silent) {
+          showError(
+            "ไม่สามารถดึงข้อมูลจาก streamfree.top ได้",
+            err && err.message ? err.message : String(err)
+          );
+        }
       }
     }
 
@@ -754,32 +812,77 @@
       }
     }
 
-    function selectStream(streamId, updateUrl = false) {
-      const item = state.streams.find(s => s.id === streamId);
+    function renderSourcesBar(item) {
+      if (!item.sources || item.sources.length <= 1) {
+        el.sourcesBar.style.display = "none";
+        el.sourcesBar.innerHTML = "";
+        return;
+      }
+
+      el.sourcesBar.style.display = "flex";
+      el.sourcesBar.innerHTML =
+        `<span class="card-meta">เลือกช่อง / ความชัด:</span>` +
+        item.sources
+          .map((src, i) => {
+            const activeClass = i === state.activeSourceIndex ? "active-source" : "";
+            return `<button type="button" class="${activeClass}" data-src-idx="${i}">${escapeHtml(src.label)}</button>`;
+          })
+          .join("");
+
+      el.sourcesBar.querySelectorAll("[data-src-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeSourceIndex = Number(btn.dataset.srcIdx) || 0;
+          renderSourcesBar(item);
+          renderPlayerSource();
+        });
+      });
+    }
+
+    function renderPlayerSource() {
+      const item = state.streams.find(s => s.id === state.activeStreamId);
       if (!item) return;
 
-      state.activeStreamId = item.id;
-      el.playerTitle.textContent = item.title;
-      el.playerMeta.textContent = `หมวดหมู่: ${item.category}${item.extra ? " • " + item.extra : ""}`;
-      el.playerPanel.classList.add("active");
+      const src = item.sources[state.activeSourceIndex] || item.sources[0];
+      const streamUrl = src ? src.url : "";
 
-      if (item.streamUrl && item.streamUrl.toLowerCase().includes(".mp4")) {
-        el.videoBox.innerHTML = `<video src="${escapeHtml(item.streamUrl)}" controls autoplay playsinline></video>`;
-      } else if (item.streamUrl) {
-        el.videoBox.innerHTML = `<iframe src="${escapeHtml(item.streamUrl)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+      if (streamUrl && streamUrl.toLowerCase().includes(".mp4")) {
+        el.videoBox.innerHTML = `<video src="${escapeHtml(streamUrl)}" controls autoplay playsinline></video>`;
+      } else if (streamUrl) {
+        // ไม่ใส่ sandbox ตามคำแนะนำของผู้ให้บริการเพื่อไม่ให้บล็อกตัวเล่น
+        el.videoBox.innerHTML = `<iframe src="${escapeHtml(streamUrl)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
       } else {
         el.videoBox.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">ไม่พบลิงก์สตรีมสำหรับรายการนี้</div>`;
       }
 
       el.openExternalBtn.onclick = () => {
-        if (item.streamUrl) {
-          window.open(item.streamUrl, "_blank", "noopener,noreferrer");
+        if (streamUrl) {
+          window.open(streamUrl, "_blank", "noopener,noreferrer");
         } else {
           showToast("ไม่มีลิงก์ต้นทาง");
         }
       };
+    }
+
+    function selectStream(streamId, updateUrl = false) {
+      const item = state.streams.find(s => s.id === streamId);
+      if (!item) return;
+
+      state.activeStreamId = item.id;
+      state.activeSourceIndex = 0;
+
+      el.playerTitle.textContent = item.title;
+      el.playerMeta.textContent = `หมวดหมู่: ${item.category}${item.extra ? " • " + item.extra : ""}`;
+      el.playerPanel.classList.add("active");
+
+      renderSourcesBar(item);
+      renderPlayerSource();
+      scheduleKickoffSync();
 
       el.shareCurrentBtn.onclick = () => copyStreamLink(item.id);
+      el.reloadEmbedBtn.onclick = () => {
+        renderPlayerSource();
+        showToast("รีโหลดภาพสตรีมแล้ว");
+      };
 
       if (updateUrl) {
         const url = new URL(window.location.href);
@@ -809,11 +912,14 @@
 
     el.closePlayerBtn.addEventListener("click", () => {
       el.playerPanel.classList.remove("active");
+      el.sourcesBar.style.display = "none";
       el.videoBox.innerHTML = "";
       state.activeStreamId = null;
+      state.activeSourceIndex = 0;
       const url = new URL(window.location.href);
       url.searchParams.delete("stream");
       window.history.replaceState({}, "", url.toString());
+      scheduleKickoffSync();
     });
 
     el.searchInput.addEventListener("input", e => {
@@ -821,13 +927,18 @@
       renderStreams();
     });
 
-    el.refreshBtn.addEventListener("click", fetchStreams);
+    el.refreshBtn.addEventListener("click", () => fetchStreams({ silent: false }));
 
     el.rawToggleBtn.addEventListener("click", () => {
       el.rawBox.classList.toggle("open");
     });
 
-    fetchStreams();
+    // ดึงรายการใหม่เบื้องหลังทุก 60 วินาที โดยไม่กวนตัวเล่นตอนกำลังดูอยู่
+    state.pollTimer = setInterval(() => {
+      fetchStreams({ silent: true });
+    }, 60000);
+
+    fetchStreams({ silent: false });
   </script>
 </body>
 </html>
