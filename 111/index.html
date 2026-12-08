@@ -15,7 +15,6 @@
       --border: #334155;
       --success: #22c55e;
       --danger: #ef4444;
-      --warning: #f59e0b;
     }
 
     * {
@@ -157,7 +156,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 70vh;
+      max-height: 72vh;
       background: #000;
     }
 
@@ -303,6 +302,26 @@
       background: rgba(239, 68, 68, 0.12);
     }
 
+    .raw-box {
+      display: none;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 18px;
+      max-height: 260px;
+      overflow: auto;
+      font-family: monospace;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #a5f3fc;
+    }
+
+    .raw-box.open {
+      display: block;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -339,9 +358,11 @@
       <div class="controls">
         <input id="searchInput" type="search" placeholder="ค้นหาคู่แข่ง, รายการ, หรือลีก..." />
         <button id="refreshBtn" class="primary" type="button">รีเฟรชข้อมูล</button>
-        <button id="pingBtn" type="button">เทส Ping API</button>
+        <button id="rawToggleBtn" type="button">ดูข้อมูลดิบ API</button>
       </div>
     </header>
+
+    <pre id="rawBox" class="raw-box"></pre>
 
     <section id="playerPanel" class="player-panel">
       <div class="player-header">
@@ -374,7 +395,8 @@
       categories: ["ทั้งหมด"],
       selectedCategory: "ทั้งหมด",
       searchQuery: "",
-      activeStreamId: null
+      activeStreamId: null,
+      fallbackDomain: "https://ppv.st"
     };
 
     const el = {
@@ -382,7 +404,8 @@
       countStatus: document.getElementById("countStatus"),
       searchInput: document.getElementById("searchInput"),
       refreshBtn: document.getElementById("refreshBtn"),
-      pingBtn: document.getElementById("pingBtn"),
+      rawToggleBtn: document.getElementById("rawToggleBtn"),
+      rawBox: document.getElementById("rawBox"),
       playerPanel: document.getElementById("playerPanel"),
       playerTitle: document.getElementById("playerTitle"),
       playerMeta: document.getElementById("playerMeta"),
@@ -432,39 +455,137 @@
         .replace(/^-+|-+$/g, "");
     }
 
-    function normalizeStreams(raw) {
-      let list = [];
-      if (Array.isArray(raw)) {
-        list = raw;
-      } else if (raw && Array.isArray(raw.streams)) {
-        list = raw.streams;
-      } else if (raw && Array.isArray(raw.data)) {
-        list = raw.data;
-      } else if (raw && raw.streams && typeof raw.streams === "object") {
-        for (const [cat, items] of Object.entries(raw.streams)) {
-          if (Array.isArray(items)) {
-            items.forEach(item => list.push({ ...item, category: item.category || cat }));
-          }
+    function formatUnixOrTime(val) {
+      if (!val) return "";
+      if (typeof val === "number") {
+        const ms = val < 1e12 ? val * 1000 : val;
+        const d = new Date(ms);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleString("th-TH", {
+            day: "2-digit",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
         }
+      }
+      return String(val);
+    }
+
+    // เจาะเข้าไปดึงรายการสตรีมจริง ไม่ว่าจะซ้อนกี่ชั้น
+    function extractNestedStreams(raw) {
+      const results = [];
+
+      function pushItem(item, fallbackCat) {
+        if (!item || typeof item !== "object") return;
+        // ถ้า item เป็นกลุ่มหมวดหมู่ที่มี streams ข้างในอีกชั้น ให้แตกออกมา
+        if (Array.isArray(item.streams)) {
+          const groupCat = item.category || item.name || item.title || fallbackCat;
+          item.streams.forEach(sub => pushItem(sub, groupCat));
+          return;
+        }
+        results.push({ ...item, _resolvedCategory: item.category || item.cat || item.sport || fallbackCat || "ทั่วไป" });
+      }
+
+      if (Array.isArray(raw)) {
+        raw.forEach(entry => pushItem(entry, "ทั่วไป"));
       } else if (raw && typeof raw === "object") {
-        for (const [key, val] of Object.entries(raw)) {
-          if (Array.isArray(val)) {
-            val.forEach(item => list.push({ ...item, category: item.category || key }));
+        if (Array.isArray(raw.streams)) {
+          raw.streams.forEach(entry => pushItem(entry, "ทั่วไป"));
+        } else if (Array.isArray(raw.data)) {
+          raw.data.forEach(entry => pushItem(entry, "ทั่วไป"));
+        } else {
+          for (const [key, val] of Object.entries(raw)) {
+            if (Array.isArray(val)) {
+              val.forEach(entry => pushItem(entry, key));
+            }
           }
         }
       }
 
-      return list.map((item, idx) => {
-        const title = item.name || item.title || item.match || item.event || `Stream #${idx + 1}`;
-        const category = item.category || item.cat || item.sport || item.league || "ทั่วไป";
-        const poster = item.poster || item.thumbnail || item.image || item.img || "";
-        const streamUrl = item.iframe || item.embed || item.url || item.stream_url || item.link || item.m3u8 || "";
-        const id = String(item.id || item.slug || `${slugify(title)}-${idx}`);
-        const isLive = item.live !== false && item.status !== "ended";
-        const extra = item.league || item.time || item.starts_at || "";
+      return results;
+    }
 
-        return { id, title, category, poster, streamUrl, isLive, extra, raw: item };
+    function resolveStreamUrl(item, domainBase) {
+      const direct =
+        item.iframe ||
+        item.embed ||
+        item.embed_url ||
+        item.player_url ||
+        item.stream_url ||
+        item.url ||
+        item.link ||
+        item.m3u8 ||
+        item.hls ||
+        "";
+
+      if (direct) {
+        if (direct.startsWith("//")) return "https:" + direct;
+        if (direct.startsWith("/")) return domainBase.replace(/\/$/, "") + direct;
+        return direct;
+      }
+
+      // ถ้า API ให้มาเป็น uri_name หรือ slug (โครงสร้างมาตรฐานของ ppv.st)
+      const uri = item.uri_name || item.uri || item.slug || "";
+      if (uri) {
+        const cleanUri = String(uri).replace(/^\/+/, "");
+        return `${domainBase.replace(/\/$/, "")}/embed/${cleanUri}`;
+      }
+
+      return "";
+    }
+
+    function normalizeStreams(raw, domainBase) {
+      const flat = extractNestedStreams(raw);
+
+      return flat.map((item, idx) => {
+        const title =
+          item.name ||
+          item.title ||
+          item.match ||
+          item.event ||
+          item.label ||
+          item.uri_name ||
+          `Stream #${idx + 1}`;
+
+        const category = item._resolvedCategory || "ทั่วไป";
+        let poster = item.poster || item.thumbnail || item.image || item.img || item.banner || "";
+        if (poster.startsWith("//")) poster = "https:" + poster;
+        if (poster.startsWith("/")) poster = domainBase.replace(/\/$/, "") + poster;
+
+        const streamUrl = resolveStreamUrl(item, domainBase);
+        const id = String(item.id || item.uri_name || item.slug || `${slugify(title)}-${idx}`);
+        const isLive = item.always_live === 1 || item.live === true || item.status === "live" || item.live !== false;
+
+        const metaParts = [];
+        if (item.tag) metaParts.push(item.tag);
+        if (item.league && item.league !== category) metaParts.push(item.league);
+        const startStr = formatUnixOrTime(item.starts_at || item.start_time || item.time);
+        if (startStr) metaParts.push(startStr);
+
+        return {
+          id,
+          title,
+          category,
+          poster,
+          streamUrl,
+          isLive,
+          extra: metaParts.join(" • "),
+          raw: item
+        };
       });
+    }
+
+    async function fetchDomainMirror() {
+      try {
+        const res = await fetch(API_PING, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.domains) && data.domains.length > 0) {
+          const d = data.domains[0];
+          state.fallbackDomain = d.startsWith("http") ? d : `https://${d}`;
+        }
+      } catch {}
     }
 
     async function fetchStreams() {
@@ -472,13 +593,17 @@
       el.apiStatus.textContent = "กำลังดึงข้อมูลจาก API...";
       el.streamsContainer.innerHTML = `<div class="alert-box">กำลังโหลดรายการสตรีม...</div>`;
 
+      await fetchDomainMirror();
+
       try {
         const res = await fetch(API_STREAMS, { cache: "no-store" });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status} (${res.statusText})`);
         }
         const json = await res.json();
-        const normalized = normalizeStreams(json);
+        el.rawBox.textContent = JSON.stringify(json, null, 2);
+
+        const normalized = normalizeStreams(json, state.fallbackDomain);
 
         state.streams = normalized;
         const catSet = new Set(["ทั้งหมด"]);
@@ -488,7 +613,7 @@
           state.selectedCategory = "ทั้งหมด";
         }
 
-        el.apiStatus.textContent = "เชื่อมต่อ API สำเร็จ";
+        el.apiStatus.textContent = `เชื่อมต่อสำเร็จ (${normalized.length} คู่)`;
         el.apiStatus.style.borderColor = "var(--success)";
         renderCategories();
         renderStreams();
@@ -498,22 +623,9 @@
         el.apiStatus.style.borderColor = "var(--danger)";
         el.streamsContainer.innerHTML = "";
         showError(
-          "ไม่สามารถดึงข้อมูลจาก api.ppv.st ได้ (อาจติด CORS, เครือข่าย หรือ API ตอบกลับผิดปกติ)",
+          "ไม่สามารถดึงข้อมูลจาก api.ppv.st ได้",
           err && err.message ? err.message : String(err)
         );
-      }
-    }
-
-    async function testPing() {
-      el.apiStatus.textContent = "กำลังเทส /api/ping...";
-      try {
-        const res = await fetch(API_PING, { cache: "no-store" });
-        const text = await res.text();
-        showToast(`Ping (${res.status}): ${text.slice(0, 80)}`);
-        el.apiStatus.textContent = `Ping OK (${res.status})`;
-      } catch (err) {
-        showToast("Ping ล้มเหลว");
-        showError("ทดสอบ /api/ping ไม่สำเร็จ", err && err.message ? err.message : String(err));
       }
     }
 
@@ -710,7 +822,10 @@
     });
 
     el.refreshBtn.addEventListener("click", fetchStreams);
-    el.pingBtn.addEventListener("click", testPing);
+
+    el.rawToggleBtn.addEventListener("click", () => {
+      el.rawBox.classList.toggle("open");
+    });
 
     fetchStreams();
   </script>
