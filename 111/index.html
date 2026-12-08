@@ -150,7 +150,7 @@
 
     .player-title {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .player-actions {
@@ -174,7 +174,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 72vh;
+      max-height: 75vh;
       background: #000;
     }
 
@@ -184,6 +184,34 @@
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    /* แสดงเฉพาะแมตช์เดียวเมื่อเปิดลิงก์คู่ที่แชร์มา */
+    body.single-match-view .container {
+      max-width: 1120px;
+      padding: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    body.single-match-view header,
+    body.single-match-view #categoryBar,
+    body.single-match-view #streamsContainer,
+    body.single-match-view #rawBox,
+    body.single-match-view #shareCurrentBtn,
+    body.single-match-view #openExternalBtn,
+    body.single-match-view #closePlayerBtn {
+      display: none !important;
+    }
+
+    body.single-match-view .player-panel {
+      margin-bottom: 0;
+    }
+
+    body.single-match-view .video-box {
+      max-height: 78vh;
     }
 
     .categories {
@@ -392,6 +420,7 @@
         <div class="player-actions">
           <button id="shareCurrentBtn" class="primary" type="button">คัดลอกลิงก์คู่นี้</button>
           <button id="reloadEmbedBtn" type="button">รีโหลดภาพสตรีม</button>
+          <button id="fullscreenBtn" class="primary" type="button">เต็มจอ</button>
           <button id="openExternalBtn" type="button">เปิดลิงก์ต้นทาง</button>
           <button id="closePlayerBtn" type="button">ปิดหน้าเล่น</button>
         </div>
@@ -410,6 +439,13 @@
   <script>
     const API_BASE = "https://streamfree.top";
     const API_STREAMS = `${API_BASE}/api/v1/streams`;
+    const urlParams = new URLSearchParams(window.location.search);
+    const INITIAL_STREAM_PARAM = urlParams.get("stream");
+    const IS_SINGLE_MATCH = Boolean(INITIAL_STREAM_PARAM);
+
+    if (IS_SINGLE_MATCH) {
+      document.body.classList.add("single-match-view");
+    }
 
     const state = {
       streams: [],
@@ -420,8 +456,7 @@
       activeSourceIndex: 0,
       lastUpdatedAt: null,
       kickoffTimer: null,
-      pollTimer: null,
-      triggeredKickoffs: new Set()
+      pollTimer: null
     };
 
     const el = {
@@ -439,6 +474,7 @@
       videoBox: document.getElementById("videoBox"),
       shareCurrentBtn: document.getElementById("shareCurrentBtn"),
       reloadEmbedBtn: document.getElementById("reloadEmbedBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
       openExternalBtn: document.getElementById("openExternalBtn"),
       closePlayerBtn: document.getElementById("closePlayerBtn"),
       messageBox: document.getElementById("messageBox"),
@@ -525,7 +561,7 @@
 
       if (mainUrl) {
         list.push({
-          label: "ช่องหลัก",
+          label: "เซิร์ฟหลัก",
           url: mainUrl,
           live: true
         });
@@ -536,7 +572,7 @@
           if (!src || typeof src !== "object") return;
           const u = normalizeUrl(src.url || src.iframe);
           if (!u) return;
-          const q = src.quality ? String(src.quality) : `สำรอง ${i + 1}`;
+          const q = src.quality ? String(src.quality) : `เซิร์ฟสำรอง ${i + 1}`;
           const isLive = src.live !== false;
           list.push({
             label: isLive ? `${q} (LIVE)` : q,
@@ -622,11 +658,7 @@
       el.syncStatus.textContent = `รอเริ่มคู่ถัดไป ${targetTimeStr} น.`;
 
       state.kickoffTimer = setTimeout(async () => {
-        const key = `${nextEvent.id}-${nextEvent.kickoffMs}`;
-        state.triggeredKickoffs.add(key);
         await fetchStreams({ silent: true });
-
-        // ถ้ากำลังเปิดดูคู่นี้อยู่ ให้รีโหลดตัวเล่นใหม่ทันทีเมื่อถึงเวลาเริ่มฉาย
         if (state.activeStreamId === nextEvent.id) {
           renderPlayerSource();
           showToast(`เริ่มถ่ายทอดสด: ${nextEvent.title}`);
@@ -635,7 +667,7 @@
     }
 
     async function fetchStreams({ silent = false } = {}) {
-      if (!silent) {
+      if (!silent && !IS_SINGLE_MATCH) {
         clearError();
         el.apiStatus.textContent = "กำลังดึงข้อมูลจาก API...";
         if (state.streams.length === 0) {
@@ -665,20 +697,29 @@
         el.apiStatus.textContent = `เชื่อมต่อสำเร็จ (${normalized.length} คู่)`;
         el.apiStatus.style.borderColor = "var(--success)";
 
-        renderCategories();
-        renderStreams();
+        if (!IS_SINGLE_MATCH) {
+          renderCategories();
+          renderStreams();
+        }
         scheduleKickoffSync();
 
         if (!state.activeStreamId) {
           openStreamFromUrl();
+        } else if (IS_SINGLE_MATCH) {
+          const current = state.streams.find(s => s.id === state.activeStreamId);
+          if (current) {
+            el.playerTitle.textContent = current.title;
+            el.playerMeta.textContent = `${current.category}${current.extra ? " • " + current.extra : ""}`;
+            renderSourcesBar(current);
+          }
         }
       } catch (err) {
         el.apiStatus.textContent = "ดึงข้อมูลไม่สำเร็จ";
         el.apiStatus.style.borderColor = "var(--danger)";
-        if (state.streams.length === 0) {
+        if (state.streams.length === 0 && !IS_SINGLE_MATCH) {
           el.streamsContainer.innerHTML = "";
         }
-        if (!silent) {
+        if (!silent && !IS_SINGLE_MATCH) {
           showError(
             "ไม่สามารถดึงข้อมูลจาก streamfree.top ได้",
             err && err.message ? err.message : String(err)
@@ -737,7 +778,7 @@
           </div>
           <div class="card-footer">
             <button type="button" class="primary" data-play="${escapeHtml(item.id)}">รับชม</button>
-            <button type="button" data-share="${escapeHtml(item.id)}">แชร์ลิงก์</button>
+            <button type="button" data-share="${escapeHtml(item.id)}">คัดลอกลิงก์</button>
           </div>
         </article>
       `;
@@ -796,24 +837,25 @@
       });
     }
 
-    function buildShareUrl(streamId) {
+    function buildMatchShareUrl(streamId) {
       const url = new URL(window.location.href);
       url.searchParams.set("stream", streamId);
+      url.searchParams.delete("solo");
       return url.toString();
     }
 
     async function copyStreamLink(streamId) {
-      const link = buildShareUrl(streamId);
+      const link = buildMatchShareUrl(streamId);
       try {
         await navigator.clipboard.writeText(link);
-        showToast("คัดลอกลิงก์เฉพาะคู่นี้แล้ว");
+        showToast("คัดลอกลิงก์คู่นี้แล้ว");
       } catch {
         prompt("คัดลอกลิงก์นี้:", link);
       }
     }
 
     function renderSourcesBar(item) {
-      if (!item.sources || item.sources.length <= 1) {
+      if (!item.sources || item.sources.length === 0) {
         el.sourcesBar.style.display = "none";
         el.sourcesBar.innerHTML = "";
         return;
@@ -821,7 +863,7 @@
 
       el.sourcesBar.style.display = "flex";
       el.sourcesBar.innerHTML =
-        `<span class="card-meta">เลือกช่อง / ความชัด:</span>` +
+        `<span class="card-meta">เลือกเซิร์ฟ / คุณภาพ:</span>` +
         item.sources
           .map((src, i) => {
             const activeClass = i === state.activeSourceIndex ? "active-source" : "";
@@ -848,7 +890,6 @@
       if (streamUrl && streamUrl.toLowerCase().includes(".mp4")) {
         el.videoBox.innerHTML = `<video src="${escapeHtml(streamUrl)}" controls autoplay playsinline></video>`;
       } else if (streamUrl) {
-        // ไม่ใส่ sandbox ตามคำแนะนำของผู้ให้บริการเพื่อไม่ให้บล็อกตัวเล่น
         el.videoBox.innerHTML = `<iframe src="${escapeHtml(streamUrl)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
       } else {
         el.videoBox.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">ไม่พบลิงก์สตรีมสำหรับรายการนี้</div>`;
@@ -863,6 +904,23 @@
       };
     }
 
+    async function requestPlayerFullscreen() {
+      const target = el.videoBox.querySelector("iframe, video") || el.playerPanel;
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+          return;
+        }
+        if (target && target.requestFullscreen) {
+          await target.requestFullscreen();
+        } else if (el.playerPanel.requestFullscreen) {
+          await el.playerPanel.requestFullscreen();
+        }
+      } catch {
+        showToast("ไม่สามารถเปิดเต็มจออัตโนมัติได้ กรุณากดปุ่มเต็มจอในตัวเล่น");
+      }
+    }
+
     function selectStream(streamId, updateUrl = false) {
       const item = state.streams.find(s => s.id === streamId);
       if (!item) return;
@@ -870,8 +928,9 @@
       state.activeStreamId = item.id;
       state.activeSourceIndex = 0;
 
+      document.title = item.title;
       el.playerTitle.textContent = item.title;
-      el.playerMeta.textContent = `หมวดหมู่: ${item.category}${item.extra ? " • " + item.extra : ""}`;
+      el.playerMeta.textContent = `${item.category}${item.extra ? " • " + item.extra : ""}`;
       el.playerPanel.classList.add("active");
 
       renderSourcesBar(item);
@@ -883,34 +942,38 @@
         renderPlayerSource();
         showToast("รีโหลดภาพสตรีมแล้ว");
       };
+      el.fullscreenBtn.onclick = requestPlayerFullscreen;
 
-      if (updateUrl) {
+      if (updateUrl && !IS_SINGLE_MATCH) {
         const url = new URL(window.location.href);
         url.searchParams.set("stream", item.id);
         window.history.replaceState({}, "", url.toString());
       }
 
-      el.playerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!IS_SINGLE_MATCH) {
+        el.playerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function openStreamFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const streamParam = params.get("stream");
-      if (!streamParam || state.streams.length === 0) return;
+      if (!INITIAL_STREAM_PARAM || state.streams.length === 0) return;
 
-      const exact = state.streams.find(s => s.id === streamParam);
+      const exact = state.streams.find(s => s.id === INITIAL_STREAM_PARAM);
       if (exact) {
         selectStream(exact.id, false);
         return;
       }
 
-      const bySlug = state.streams.find(s => slugify(s.title) === streamParam || s.id.includes(streamParam));
+      const bySlug = state.streams.find(
+        s => slugify(s.title) === INITIAL_STREAM_PARAM || s.id.includes(INITIAL_STREAM_PARAM)
+      );
       if (bySlug) {
         selectStream(bySlug.id, false);
       }
     }
 
     el.closePlayerBtn.addEventListener("click", () => {
+      document.title = "Live Streams Directory";
       el.playerPanel.classList.remove("active");
       el.sourcesBar.style.display = "none";
       el.videoBox.innerHTML = "";
@@ -933,7 +996,6 @@
       el.rawBox.classList.toggle("open");
     });
 
-    // ดึงรายการใหม่เบื้องหลังทุก 60 วินาที โดยไม่กวนตัวเล่นตอนกำลังดูอยู่
     state.pollTimer = setInterval(() => {
       fetchStreams({ silent: true });
     }, 60000);
