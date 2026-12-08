@@ -137,6 +137,25 @@
       display: block;
     }
 
+    /* โหมดขยายเต็มหน้าจอสำรองหากอุปกรณ์บล็อก Native Fullscreen */
+    .player-panel.pseudo-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      background: #000 !important;
+    }
+
+    .player-panel.pseudo-fullscreen .video-box {
+      flex: 1 !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+    }
+
     .player-header {
       display: flex;
       flex-wrap: wrap;
@@ -186,7 +205,7 @@
       display: block;
     }
 
-    /* แสดงเฉพาะแมตช์เดียวเมื่อเปิดลิงก์คู่ที่แชร์มา */
+    /* มุมมองเฉพาะแมตช์เดียวเมื่อเปิดลิงก์ที่แชร์ */
     body.single-match-view .container {
       max-width: 1120px;
       padding: 14px;
@@ -382,7 +401,7 @@
       pointer-events: none;
       transform: translateY(8px);
       transition: opacity 0.2s, transform 0.2s;
-      z-index: 999;
+      z-index: 10000;
     }
 
     .toast.show {
@@ -439,6 +458,10 @@
   <script>
     const API_BASE = "https://streamfree.top";
     const API_STREAMS = `${API_BASE}/api/v1/streams`;
+    const CACHE_KEY = "streamfree_streams_cache_v1";
+    const CACHE_TTL_MS = 30 * 1000; // แคชสั้นๆ 30 วิ ตามคำแนะนำของผู้ให้บริการ API
+    const POLL_INTERVAL_MS = 4 * 60 * 1000; // ลดความถี่ดึงพื้นหลังเป็นทุก 4 นาที ไม่ยิงถี่เกินไป
+
     const urlParams = new URLSearchParams(window.location.search);
     const INITIAL_STREAM_PARAM = urlParams.get("stream");
     const IS_SINGLE_MATCH = Boolean(INITIAL_STREAM_PARAM);
@@ -520,8 +543,9 @@
     }
 
     function normalizeUrl(url) {
-      if (!url) return "";
-      const s = String(url).trim();
+      if (!url || typeof url !== "string") return "";
+      const s = url.trim();
+      if (!s) return "";
       if (s.startsWith("//")) return "https:" + s;
       if (s.startsWith("/")) return `${API_BASE}${s}`;
       return s;
@@ -551,36 +575,64 @@
       return num < 1e12 ? num * 1000 : num;
     }
 
+    // แตก URL กรณี iframe มาเป็นลิงก์เดียว หรือ Array หรือหลายลิงก์คั่นด้วย , / |
+    function extractPrimaryUrls(rawIframe) {
+      if (!rawIframe) return [];
+      if (Array.isArray(rawIframe)) {
+        return rawIframe
+          .map(v => (typeof v === "string" ? normalizeUrl(v) : normalizeUrl(v?.url || v?.iframe)))
+          .filter(Boolean);
+      }
+      if (typeof rawIframe === "string") {
+        return rawIframe
+          .split(/[\n,|]+/)
+          .map(s => normalizeUrl(s))
+          .filter(Boolean);
+      }
+      return [];
+    }
+
     function buildSources(item) {
       const list = [];
-      const mainUrl =
-        normalizeUrl(item.iframe) ||
-        (item.stream_key
-          ? `${API_BASE}/embed/${encodeURIComponent(item.category || "live")}/${encodeURIComponent(item.stream_key)}`
-          : "");
+      const seenUrls = new Set();
 
-      if (mainUrl) {
+      const primaryUrls = extractPrimaryUrls(item.iframe);
+      if (primaryUrls.length === 0 && item.stream_key) {
+        primaryUrls.push(
+          `${API_BASE}/embed/${encodeURIComponent(item.category || "live")}/${encodeURIComponent(item.stream_key)}`
+        );
+      }
+
+      primaryUrls.forEach((u, idx) => {
+        if (seenUrls.has(u)) return;
+        seenUrls.add(u);
         list.push({
-          label: "เซิร์ฟหลัก",
-          url: mainUrl,
+          label: primaryUrls.length > 1 ? `เซิร์ฟหลัก ${idx + 1}` : "เซิร์ฟหลัก",
+          url: u,
           live: true
         });
-      }
+      });
 
-      if (Array.isArray(item.additional_sources)) {
-        item.additional_sources.forEach((src, i) => {
-          if (!src || typeof src !== "object") return;
-          const u = normalizeUrl(src.url || src.iframe);
-          if (!u) return;
-          const q = src.quality ? String(src.quality) : `เซิร์ฟสำรอง ${i + 1}`;
-          const isLive = src.live !== false;
-          list.push({
-            label: isLive ? `${q} (LIVE)` : q,
-            url: u,
-            live: isLive
-          });
+      const extraList = Array.isArray(item.additional_sources)
+        ? item.additional_sources
+        : Array.isArray(item.sources)
+        ? item.sources
+        : [];
+
+      extraList.forEach((src, i) => {
+        if (!src || typeof src !== "object") return;
+        const u = normalizeUrl(src.url || src.iframe);
+        if (!u || seenUrls.has(u)) return;
+        seenUrls.add(u);
+
+        const q = src.quality ? String(src.quality) : `เซิร์ฟสำรอง ${i + 1}`;
+        const isLive = src.live === true;
+        list.push({
+          label: isLive ? `${q} (LIVE)` : q,
+          url: u,
+          live: isLive
         });
-      }
+      });
 
       return list;
     }
@@ -618,6 +670,43 @@
           extra: metaParts.join(" • ")
         };
       });
+    }
+
+    function readCache() {
+      try {
+        const raw = sessionStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.timestamp || !parsed.data) return null;
+        if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null;
+        return parsed.data;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(data) {
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data }));
+      } catch {}
+    }
+
+    // ดึงข้อมูลรายละเอียดรายคู่เพิ่มเติมเมื่อเปิดดูเฉพาะคู่นั้น (เช่น เช็กแหล่งสำรองที่เพิ่งเปิด live)
+    async function hydrateSingleStreamSources(item) {
+      if (!item || !item.streamKey) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/streams/${encodeURIComponent(item.streamKey)}`);
+        if (!res.ok) return;
+        const detail = await res.json();
+        const updatedSources = buildSources(detail);
+        if (updatedSources.length > 0) {
+          const prevUrl = item.sources[state.activeSourceIndex]?.url;
+          item.sources = updatedSources;
+          const keptIdx = prevUrl ? item.sources.findIndex(s => s.url === prevUrl) : 0;
+          state.activeSourceIndex = keptIdx >= 0 ? keptIdx : 0;
+          renderSourcesBar(item);
+        }
+      } catch {}
     }
 
     // ตั้งเวลาอัปเดตให้เริ่มตรงกับ match_timestamp ของฝั่งเจ้าหลัก
@@ -658,15 +747,19 @@
       el.syncStatus.textContent = `รอเริ่มคู่ถัดไป ${targetTimeStr} น.`;
 
       state.kickoffTimer = setTimeout(async () => {
-        await fetchStreams({ silent: true });
+        await fetchStreams({ silent: true, force: true });
         if (state.activeStreamId === nextEvent.id) {
+          const current = state.streams.find(s => s.id === nextEvent.id);
+          if (current) {
+            await hydrateSingleStreamSources(current);
+          }
           renderPlayerSource();
           showToast(`เริ่มถ่ายทอดสด: ${nextEvent.title}`);
         }
       }, delayMs);
     }
 
-    async function fetchStreams({ silent = false } = {}) {
+    async function fetchStreams({ silent = false, force = false } = {}) {
       if (!silent && !IS_SINGLE_MATCH) {
         clearError();
         el.apiStatus.textContent = "กำลังดึงข้อมูลจาก API...";
@@ -676,11 +769,16 @@
       }
 
       try {
-        const res = await fetch(API_STREAMS, { cache: "no-store" });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} (${res.statusText})`);
+        let json = !force ? readCache() : null;
+        if (!json) {
+          const res = await fetch(API_STREAMS);
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status} (${res.statusText})`);
+          }
+          json = await res.json();
+          writeCache(json);
         }
-        const json = await res.json();
+
         el.rawBox.textContent = JSON.stringify(json, null, 2);
 
         const normalized = normalizeStreams(json);
@@ -890,6 +988,7 @@
       if (streamUrl && streamUrl.toLowerCase().includes(".mp4")) {
         el.videoBox.innerHTML = `<video src="${escapeHtml(streamUrl)}" controls autoplay playsinline></video>`;
       } else if (streamUrl) {
+        // ไม่ใส่ sandbox ตามคำแนะนำของผู้ให้บริการ API
         el.videoBox.innerHTML = `<iframe src="${escapeHtml(streamUrl)}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
       } else {
         el.videoBox.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">ไม่พบลิงก์สตรีมสำหรับรายการนี้</div>`;
@@ -904,24 +1003,44 @@
       };
     }
 
-    async function requestPlayerFullscreen() {
+    async function togglePlayerFullscreen() {
+      // ถ้าเปิดโหมดขยายเต็มหน้าจอสำรองอยู่ ให้ปิดกลับสู่ปกติ
+      if (el.playerPanel.classList.contains("pseudo-fullscreen")) {
+        el.playerPanel.classList.remove("pseudo-fullscreen");
+        el.fullscreenBtn.textContent = "เต็มจอ";
+        return;
+      }
+
       const target = el.videoBox.querySelector("iframe, video") || el.playerPanel;
       try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
           return;
         }
         if (target && target.requestFullscreen) {
           await target.requestFullscreen();
-        } else if (el.playerPanel.requestFullscreen) {
-          await el.playerPanel.requestFullscreen();
+          return;
         }
-      } catch {
-        showToast("ไม่สามารถเปิดเต็มจออัตโนมัติได้ กรุณากดปุ่มเต็มจอในตัวเล่น");
-      }
+        if (target && target.webkitRequestFullscreen) {
+          target.webkitRequestFullscreen();
+          return;
+        }
+      } catch {}
+
+      // Fallback: ขยายตัวเล่นเต็มหน้าต่างเบราว์เซอร์ทันทีหากอุปกรณ์บล็อก Native Fullscreen
+      el.playerPanel.classList.add("pseudo-fullscreen");
+      el.fullscreenBtn.textContent = "ออกเต็มจอ";
     }
 
-    function selectStream(streamId, updateUrl = false) {
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && el.playerPanel.classList.contains("pseudo-fullscreen")) {
+        el.playerPanel.classList.remove("pseudo-fullscreen");
+        el.fullscreenBtn.textContent = "เต็มจอ";
+      }
+    });
+
+    async function selectStream(streamId, updateUrl = false) {
       const item = state.streams.find(s => s.id === streamId);
       if (!item) return;
 
@@ -936,13 +1055,15 @@
       renderSourcesBar(item);
       renderPlayerSource();
       scheduleKickoffSync();
+      hydrateSingleStreamSources(item);
 
       el.shareCurrentBtn.onclick = () => copyStreamLink(item.id);
-      el.reloadEmbedBtn.onclick = () => {
+      el.reloadEmbedBtn.onclick = async () => {
+        await hydrateSingleStreamSources(item);
         renderPlayerSource();
         showToast("รีโหลดภาพสตรีมแล้ว");
       };
-      el.fullscreenBtn.onclick = requestPlayerFullscreen;
+      el.fullscreenBtn.onclick = togglePlayerFullscreen;
 
       if (updateUrl && !IS_SINGLE_MATCH) {
         const url = new URL(window.location.href);
@@ -974,7 +1095,8 @@
 
     el.closePlayerBtn.addEventListener("click", () => {
       document.title = "Live Streams Directory";
-      el.playerPanel.classList.remove("active");
+      el.playerPanel.classList.remove("active", "pseudo-fullscreen");
+      el.fullscreenBtn.textContent = "เต็มจอ";
       el.sourcesBar.style.display = "none";
       el.videoBox.innerHTML = "";
       state.activeStreamId = null;
@@ -990,17 +1112,20 @@
       renderStreams();
     });
 
-    el.refreshBtn.addEventListener("click", () => fetchStreams({ silent: false }));
+    el.refreshBtn.addEventListener("click", () => fetchStreams({ silent: false, force: true }));
 
     el.rawToggleBtn.addEventListener("click", () => {
       el.rawBox.classList.toggle("open");
     });
 
+    // ดึงข้อมูลพื้นหลังเฉพาะเมื่อแท็บเปิดอยู่ และเว้นระยะตามมารยาทของ API
     state.pollTimer = setInterval(() => {
-      fetchStreams({ silent: true });
-    }, 60000);
+      if (!document.hidden) {
+        fetchStreams({ silent: true, force: true });
+      }
+    }, POLL_INTERVAL_MS);
 
-    fetchStreams({ silent: false });
+    fetchStreams({ silent: false, force: false });
   </script>
 </body>
 </html>
