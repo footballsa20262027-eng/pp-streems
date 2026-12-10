@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="FootShop26/27" />
   <title>(F1) Discord FootShop26/27</title>
   <link id="pwa-manifest" rel="manifest" href="" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-body: #090c12;
@@ -48,7 +48,6 @@
       line-height: 1.5;
     }
 
-    /* Top Navbar */
     .navbar {
       background: var(--bg-nav);
       border-bottom: 2px solid var(--f1-red);
@@ -170,7 +169,6 @@
       border-color: var(--f1-red);
     }
 
-    /* Prominent PWA Install Button */
     .btn-install-app {
       background: rgba(16, 185, 129, 0.16);
       color: #34d399;
@@ -193,7 +191,6 @@
       transform: translateY(-1px);
     }
 
-    /* Extra Large Prominent Discord CTA Button (Top Right) */
     .btn-discord-cta {
       background: linear-gradient(135deg, var(--discord-blurple) 0%, #434ee8 100%);
       color: #ffffff;
@@ -225,7 +222,6 @@
       flex-shrink: 0;
     }
 
-    /* Live Ticker Bar */
     .ticker-bar {
       background: #131926;
       border-bottom: 1px solid var(--border);
@@ -248,7 +244,6 @@
       font-size: 11px;
     }
 
-    /* Main Container */
     .main-wrap {
       max-width: 1320px;
       width: 100%;
@@ -257,7 +252,6 @@
       flex: 1;
     }
 
-    /* Admin Visibility Control */
     .admin-only {
       display: none !important;
     }
@@ -325,7 +319,6 @@
       color: #fff;
     }
 
-    /* Locked Mode Notice Banner */
     .lock-banner {
       display: none;
       background: var(--bg-panel);
@@ -340,7 +333,6 @@
       display: block;
     }
 
-    /* Watch Player Section */
     .watch-section {
       display: none;
       background: var(--bg-card);
@@ -428,1064 +420,243 @@
     }
 
     .ctrl-btn {
-ใช้โค้ดอย่างระมัดระวัง
-background: #1c2436;
-color: #e2e8f0;
-border: 1px solid var(--border);
-padding: 8px 14px;
-border-radius: 9px;
-font-family: 'Kanit', sans-serif;
-font-size: 13px;
-font-weight: 500;
-cursor: pointer;
-display: inline-flex;
-align-items: center;
-gap: 6px;
-text-decoration: none;
-transition: all 0.15s;
-}
-.ctrl-btn:hover {
-background: #26324a;
-color: #fff;
-}
-.ctrl-btn.active-feed {
-background: var(--f1-red);
-border-color: var(--f1-red);
-color: #fff;
-}
-.ctrl-btn.sound-active {
-background: rgba(16, 185, 129, 0.2);
-border-color: rgba(16, 185, 129, 0.5);
-color: #34d399;
-}
-.video-stage {
-position: relative;
-width: 100%;
-aspect-ratio: 16 / 9;
-background: #000;
-}
-.video-stage iframe {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-border: 0;
-}
-.video-empty {
-position: absolute;
-inset: 0;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-text-align: center;
-padding: 20px;
-background: radial-gradient(circle at center, #182133 0%, #090c12 100%);
-}
-/* Fullscreen Player */
-.watch-section.is-fullscreen {
-position: fixed;
-inset: 0;
-z-index: 9999;
-border-radius: 0;
-margin: 0;
-display: flex;
-flex-direction: column;
-}
-.watch-section.is-fullscreen .video-stage {
-flex: 1;
-aspect-ratio: auto;
-}
-/* Hero Banner */
-.hero-card {
-background: linear-gradient(115deg, #1b1116 0%, #121824 55%, #0e1420 100%);
-border: 1px solid #2b2330;
-border-left: 5px solid var(--f1-red);
-border-radius: 16px;
-padding: 24px;
-margin-bottom: 24px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 20px;
-flex-wrap: wrap;
-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-.hero-info {
-flex: 1;
-min-width: 260px;
-}
-.hero-series {
-font-size: 12px;
-font-weight: 700;
-color: #ff6b66;
-text-transform: uppercase;
-letter-spacing: 0.8px;
-margin-top: 8px;
-}
-.hero-title {
-font-family: 'Orbitron', 'Kanit', sans-serif;
-font-size: 26px;
-font-weight: 800;
-color: #fff;
-margin: 4px 0 8px;
-line-height: 1.25;
-}
-.hero-desc {
-font-size: 14px;
-color: var(--text-sub);
-margin-bottom: 16px;
-}
-.hero-btns {
-display: flex;
-flex-wrap: wrap;
-gap: 10px;
-}
-.btn-watch-primary {
-background: var(--f1-red);
-color: #fff;
-border: none;
-padding: 11px 22px;
-border-radius: 10px;
-font-family: 'Kanit', sans-serif;
-font-size: 15px;
-font-weight: 600;
-cursor: pointer;
-display: inline-flex;
-align-items: center;
-gap: 8px;
-box-shadow: 0 4px 16px rgba(225, 6, 0, 0.4);
-transition: all 0.15s;
-}
-.btn-watch-primary:hover {
-background: var(--f1-red-hover);
-transform: translateY(-1px);
-}
-.hero-countdown-box {
-background: rgba(9, 12, 18, 0.75);
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 16px 22px;
-text-align: center;
-min-width: 230px;
-}
-.countdown-label {
-font-size: 11px;
-color: var(--f1-red);
-font-weight: 700;
-letter-spacing: 1px;
-text-transform: uppercase;
-}
-.countdown-event {
-font-size: 13px;
-color: #e2e8f0;
-font-weight: 600;
-margin: 4px 0;
-}
-.countdown-timer {
-font-family: 'Orbitron', monospace;
-font-size: 24px;
-font-weight: 800;
-color: #fff;
-letter-spacing: 1px;
-}
-/* Section Headers */
-.section-block {
-margin-bottom: 28px;
-}
-.section-header {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-margin-bottom: 14px;
-flex-wrap: wrap;
-}
-.section-title {
-font-family: 'Orbitron', 'Kanit', sans-serif;
-font-size: 17px;
-font-weight: 700;
-color: #fff;
-border-left: 4px solid var(--f1-red);
-padding-left: 10px;
-display: flex;
-align-items: center;
-gap: 8px;
-}
-/* Cards Grid (Live Streams & Replays) */
-.grid-cards {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-gap: 14px;
-}
-.media-card {
-background: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: 14px;
-overflow: hidden;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-transition: transform 0.16s ease, border-color 0.16s ease;
-}
-.media-card:hover {
-transform: translateY(-2px);
-border-color: #364563;
-background: var(--bg-card-hover);
-}
-.card-banner {
-height: 115px;
-padding: 12px 14px;
-background: linear-gradient(135deg, #1d2638 0%, #0f1522 100%);
-position: relative;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-border-bottom: 1px solid var(--border);
-}
-.card-banner.f1-theme {
-background: linear-gradient(135deg, #3b0d11 0%, #141a26 85%);
-}
-.card-banner-top {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 8px;
-}
-.series-tag {
-background: rgba(0, 0, 0, 0.45);
-border: 1px solid rgba(255, 255, 255, 0.14);
-color: #f1f5f9;
-font-size: 11px;
-font-weight: 600;
-padding: 2px 8px;
-border-radius: 6px;
-}
-.card-body {
-padding: 14px;
-flex: 1;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-gap: 12px;
-}
-.card-title {
-font-size: 16px;
-font-weight: 600;
-color: #fff;
-line-height: 1.35;
-}
-.card-meta {
-font-size: 12px;
-color: var(--text-sub);
-margin-top: 3px;
-}
-.card-actions {
-display: flex;
-gap: 8px;
-align-items: center;
-}
-.btn-card-play {
-flex: 1;
-background: var(--f1-red);
-color: #fff;
-border: none;
-padding: 8px 12px;
-border-radius: 8px;
-font-family: 'Kanit', sans-serif;
-font-size: 13px;
-font-weight: 600;
-cursor: pointer;
-transition: background 0.15s;
-}
-.btn-card-play:hover {
-background: var(--f1-red-hover);
-}
-.btn-card-play.replay-btn {
-background: #1e293b;
-border: 1px solid #334155;
-}
-.btn-card-play.replay-btn:hover {
-background: #2b3a52;
-}
-/* Race Schedule Grouped by Day */
-.schedule-days-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-gap: 14px;
-}
-.day-card {
-background: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: 14px;
-overflow: hidden;
-}
-.day-header {
-background: #171f2e;
-padding: 10px 14px;
-font-size: 13px;
-font-weight: 700;
-color: #e2e8f0;
-border-bottom: 1px solid var(--border);
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-.session-row {
-padding: 11px 14px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 10px;
-}
-.session-row:last-child {
-border-bottom: none;
-}
-.session-row:hover {
-background: rgba(255, 255, 255, 0.03);
-}
-.session-left {
-display: flex;
-align-items: flex-start;
-gap: 10px;
-min-width: 0;
-flex: 1;
-}
-.session-time {
-font-family: 'Orbitron', monospace;
-font-size: 12px;
-font-weight: 700;
-color: #cbd5e1;
-background: #0b0e14;
-padding: 3px 7px;
-border-radius: 6px;
-border: 1px solid var(--border);
-flex-shrink: 0;
-}
-.session-info {
-min-width: 0;
-}
-.session-name {
-font-size: 14px;
-font-weight: 500;
-color: #fff;
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
-}
-.session-series {
-font-size: 11px;
-color: var(--text-sub);
-}
-.session-right {
-display: flex;
-align-items: center;
-gap: 6px;
-flex-shrink: 0;
-}
-.state-tag {
-font-size: 11px;
-font-weight: 600;
-padding: 2px 8px;
-border-radius: 6px;
-background: rgba(148, 163, 184, 0.14);
-color: #94a3b8;
-}
-.state-tag.live {
-background: rgba(225, 6, 0, 0.2);
-color: #ff524c;
-}
-.state-tag.upcoming {
-background: rgba(245, 158, 11, 0.16);
-color: #fbbf24;
-}
-.btn-mini-watch {
-background: #1e293b;
-color: #fff;
-border: 1px solid var(--border);
-padding: 4px 9px;
-border-radius: 6px;
-font-family: 'Kanit', sans-serif;
-font-size: 11px;
-cursor: pointer;
-}
-.btn-mini-watch:hover {
-background: var(--f1-red);
-border-color: var(--f1-red);
-}
-/* Clean Footer (No API / External Contact Links) */
-.clean-footer {
-background: var(--bg-nav);
-border-top: 1px solid var(--border);
-padding: 18px 16px;
-margin-top: auto;
-}
-.footer-inner {
-max-width: 1320px;
-margin: 0 auto;
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 12px;
-font-size: 13px;
-color: var(--text-sub);
-}
-.footer-brand {
-display: flex;
-align-items: center;
-gap: 10px;
-color: #fff;
-font-weight: 700;
-}
-/* Toast */
-.toast {
-position: fixed;
-bottom: 22px;
-left: 50%;
-transform: translateX(-50%) translateY(80px);
-background: var(--green);
-color: #fff;
-padding: 10px 20px;
-border-radius: 999px;
-font-size: 14px;
-font-weight: 500;
-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-z-index: 10000;
-opacity: 0;
-transition: all 0.25s ease;
-pointer-events: none;
-white-space: nowrap;
-}
-.toast.show {
-transform: translateX(-50%) translateY(0);
-opacity: 1;
-}
-.empty-state {
-background: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 24px;
-text-align: center;
-color: var(--text-sub);
-font-size: 14px;
-}
-@media (max-width: 768px) {
-.nav-links,
-.search-box {
-display: none;
-}
-.nav-inner {
-padding: 10px 12px;
-}
-.brand-title {
-font-size: 15px;
-}
-.btn-discord-cta {
-padding: 9px 14px;
-font-size: 13px;
-}
-.btn-install-app {
-padding: 8px 10px;
-font-size: 13px;
-}
-.hero-title {
-font-size: 20px;
-}
-.hero-countdown-box {
-width: 100%;
-}
-}
+      background: #1c2436;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
 
+    .ctrl-btn:hover {
+      background: #26324a;
+      color: #fff;
+    }
 
-F1
+    .ctrl-btn.active-feed {
+      background: var(--f1-red);
+      border-color: var(--f1-red);
+      color: #fff;
+    }
 
-(F1) Discord FootShop26/27
+    .ctrl-btn.sound-active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
 
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
 
-กำลังเชื่อมต่อถ่ายทอดสด...
+    .video-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
 
+    .video-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #182133 0%, #090c12 100%);
+    }
 
-Live Streams
-Schedule
-Replays
-ติดตั้งแอป
-Join Discord FootShop26/27
+    .watch-section.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
 
+    .watch-section.is-fullscreen .video-stage {
+      flex: 1;
+      aspect-ratio: auto;
+    }
 
+    .hero-card {
+      background: linear-gradient(115deg, #1b1116 0%, #121824 55%, #0e1420 100%);
+      border: 1px solid #2b2330;
+      border-left: 5px solid var(--f1-red);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
 
-LIVE FEED
-(F1) Discord FootShop26/27 • ศูนย์รวมถ่ายทอดสดและวิดีโอย้อนหลังมอเตอร์สปอร์ต
-ADMIN MODE
-เครื่องมือแชร์ลิงก์ลับ (เห็นเฉพาะคุณเท่านั้น)
+    .hero-info {
+      flex: 1;
+      min-width: 260px;
+    }
 
-รีเฟรชข้อมูล API
+    .hero-series {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff6b66;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 8px;
+    }
 
+    .hero-title {
+      font-family: 'Orbitron', 'Kanit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      margin: 4px 0 8px;
+      line-height: 1.25;
+    }
 
-แชร์เฉพาะหมวด: ถ่ายทอดสด
-แชร์เฉพาะหมวด: ตารางแข่ง
-แชร์เฉพาะหมวด: ดูย้อนหลัง
-แชร์หน้าเว็บทั้งหมด
-ลิงก์รับชมเฉพาะคู่ • (F1) Discord FootShop26/27
-รับชมได้เฉพาะคู่ที่ได้รับลิงก์
- LIVE NOW
-FORMULA 1
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
 
--
--
-เปิดเสียง
-เต็มจอ
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-เปิดลิงก์ต้นทาง
-แชร์เฉพาะคู่นี้
-ปิดตัวเล่น
+    .btn-watch-primary {
+      background: var(--f1-red);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(225, 6, 0, 0.4);
+      transition: all 0.15s;
+    }
 
- FEATURED EVENT
-FORMULA 1
-กำลังโหลดโปรแกรมการแข่งขัน...
-(F1) Discord FootShop26/27 • ถ่ายทอดสดและย้อนหลังคมชัด
+    .btn-watch-primary:hover {
+      background: var(--f1-red-hover);
+      transform: translateY(-1px);
+    }
 
-รับชมรายการนี้
-แชร์เฉพาะคู่นี้
+    .hero-countdown-box {
+      background: rgba(9, 12, 18, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      text-align: center;
+      min-width: 230px;
+    }
 
-NEXT LIVE SESSION
--
---:--:--
-LIVE STREAMS
-แชร์หมวดถ่ายทอดสด
+    .countdown-label {
+      font-size: 11px;
+      color: var(--f1-red);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-RACE SCHEDULE
-แชร์หมวดตารางแข่ง
+    .countdown-event {
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 600;
+      margin: 4px 0;
+    }
 
-LATEST REPLAYS & VODs
-แชร์หมวดดูย้อนหลัง
+    .countdown-timer {
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+    }
 
-F1
-(F1) Discord FootShop26/27
+    .section-block {
+      margin-bottom: 28px;
+    }
 
-© 2026-2027 (F1) Discord FootShop26/27. All rights reserved.
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
 
-คัดลอกลิงก์เรียบร้อยแล้ว
-(function () {
-const API = {
-schedule: 'racinglap.net',
-streams: 'racinglap.net',
-replays: 'racinglap.net'
-};
-const ADMIN_KEY = '260643';
-const urlParams = new URLSearchParams(window.location.search);
-const isAdmin = urlParams.get('admin') === ADMIN_KEY;
-const lockedCat = urlParams.get('cat');     // 'streams' | 'schedule' | 'replays' | null
-const lockedWatch = urlParams.get('watch'); // specific event/replay id | null
-if (isAdmin) {
-document.body.classList.add('is-admin');
-}
-const appState = {
-streams: [],
-schedule: [],
-replays: [],
-search: '',
-activeItem: null,
-activeFeedIdx: 0,
-isMuted: true,
-isFullscreen: false,
-nextTargetTime: null
-};
-// ==========================================
-// 1. PWA Manifest & Service Worker Setup
-// ==========================================
-function setupPWA() {
-const iconSvg = <svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#e10600"/><text x="256" y="325" font-family="Arial,sans-serif" font-weight="900" font-size="220" fill="#ffffff" text-anchor="middle">F1</text></svg>;
-const iconUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(iconSvg);
-const manifest = {
-name: '(F1) Discord FootShop26/27',
-short_name: 'FootShop26/27',
-description: 'Motorsport Live Streams, Schedule & Replays',
-start_url: window.location.href,
-display: 'standalone',
-background_color: '#090c12',
-theme_color: '#e10600',
-icons: [
-{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-]
-};
-const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-const swCode = self.addEventListener('install', (e) => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', (e) => {});;
-const swBlob = new Blob([swCode], { type: 'application/javascript' });
-navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-}
-}
-let deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-e.preventDefault();
-deferredInstallPrompt = e;
-});
-document.getElementById('btnInstallApp').addEventListener('click', async () => {
-if (deferredInstallPrompt) {
-deferredInstallPrompt.prompt();
-const choice = await deferredInstallPrompt.userChoice;
-if (choice.outcome === 'accepted') {
-showToast('กำลังติดตั้งแอป (F1) Discord FootShop26/27...');
-}
-deferredInstallPrompt = null;
-} else {
-showToast('แตะปุ่มเมนูเบราว์เซอร์ (⋮ หรือ แชร์) แล้วเลือก "เพิ่มลงในหน้าจอหลัก"');
-}
-});
-// ==========================================
-// 2. Utilities & Admin Share Links
-// ==========================================
-function showToast(text) {
-const toast = document.getElementById('toast');
-toast.textContent = text;
-toast.classList.add('show');
-clearTimeout(toast._t);
-toast._t = setTimeout(() => toast.classList.remove('show'), 2800);
-}
-window.copyShareUrl = function (mode, id) {
-const u = new URL(window.location.href);
-u.search = ''; // Strip admin=260643 from shared links
-let msg = 'คัดลอกลิงก์หน้าเว็บหลักเรียบร้อยแล้ว';
-if (mode === 'watch' && id) {
-u.searchParams.set('watch', id);
-msg = 'คัดลอกลิงก์รับชมเฉพาะคู่นี้เรียบร้อยแล้ว';
-} else if (['streams', 'schedule', 'replays'].includes(mode)) {
-u.searchParams.set('cat', mode);
-const labels = { streams: 'ถ่ายทอดสด', schedule: 'ตารางแข่ง', replays: 'ดูย้อนหลัง' };
-msg = คัดลอกลิงก์เฉพาะหมวด "${labels[mode]}" เรียบร้อยแล้ว;
-}
-const finalLink = u.toString();
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(finalLink).then(() => showToast(msg));
-} else {
-const inp = document.createElement('input');
-inp.value = finalLink;
-document.body.appendChild(inp);
-inp.select();
-document.execCommand('copy');
-document.body.removeChild(inp);
-showToast(msg);
-}
-};
-window.scrollToSection = function (id) {
-const el = document.getElementById(id);
-if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
-window.resetToHome = function () {
-if (lockedWatch || lockedCat) return;
-closeWatchPlayer();
-window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-function formatThaiDateTime(iso) {
-if (!iso) return '-';
-const d = new Date(iso);
-if (isNaN(d.getTime())) return iso;
-return d.toLocaleString('th-TH', {
-day: '2-digit',
-month: 'short',
-year: 'numeric',
-hour: '2-digit',
-minute: '2-digit'
-}) + ' น.';
-}
-function formatShortTime(iso) {
-if (!iso) return '--:--';
-const d = new Date(iso);
-if (isNaN(d.getTime())) return '--:--';
-return d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-}
-function formatDayHeader(iso) {
-if (!iso) return 'ไม่ระบุวันที่';
-const d = new Date(iso);
-if (isNaN(d.getTime())) return iso;
-return d.toLocaleDateString('th-TH', {
-weekday: 'short',
-day: '2-digit',
-month: 'short',
-year: 'numeric'
-}).toUpperCase();
-}
-// ==========================================
-// 3. Normalize API Data
-// ==========================================
-function normalizeEvent(ev, type) {
-const seriesName = ev.series?.name || 'Motorsport';
-const seriesKey = ev.series?.key || 'other';
-const title = ev.weekend ? ${ev.weekend} - ${ev.session} : (ev.session || 'Event');
-let feeds = [];
-if (Array.isArray(ev.feeds) && ev.feeds.length > 0) {
-feeds = ev.feeds;
-} else if (ev.embed) {
-feeds = [{ name: 'Main Stream', embed: ev.embed }];
-} else if (ev.page) {
-feeds = [{ name: 'Live Feed', embed: ev.page }];
-}
-return {
-id: ev.id,
-type,
-seriesKey,
-seriesName,
-weekend: ev.weekend || '',
-session: ev.session || '',
-title,
-start: ev.start || ev.date || '',
-end: ev.end || '',
-state: ev.state || (type === 'streams' ? 'live' : 'upcoming'),
-page: ev.page || '',
-feeds,
-minutes: ev.minutes || null
-};
-}
-function normalizeReplay(rp) {
-const seriesName = rp.series?.name || 'Motorsport';
-const seriesKey = rp.series?.key || 'other';
-const title = rp.weekend ? ${rp.weekend} - ${rp.session} : (rp.session || 'Replay');
-let feeds = [];
-if (Array.isArray(rp.feeds) && rp.feeds.length > 0) {
-feeds = rp.feeds;
-} else if (rp.page) {
-feeds = [{ name: 'Replay Feed', embed: rp.page }];
-}
-return {
-id: rp.id,
-type: 'replays',
-seriesKey,
-seriesName,
-weekend: rp.weekend || '',
-session: rp.session || '',
-title,
-start: rp.date || '',
-end: '',
-state: 'replay',
-page: rp.page || '',
-feeds,
-minutes: rp.minutes || null
-};
-}
-// ==========================================
-// 4. Fetch APIs & Render UI
-// ==========================================
-window.refreshAllData = async function () {
-const statusText = document.getElementById('apiStatusText');
-const dot = document.getElementById('apiDot');
-statusText.textContent = 'กำลังอัปเดตข้อมูลล่าสุด...';
-try {
-const [streamsRes, scheduleRes, replaysRes] = await Promise.all([
-fetch(API.streams).then(r => r.json()).catch(() => ({ events: [] })),
-fetch(API.schedule).then(r => r.json()).catch(() => ({ events: [] })),
-fetch(API.replays).then(r => r.json()).catch(() => ({ replays: [] }))
-]);
-appState.streams = (streamsRes.events || []).map(e => normalizeEvent(e, 'streams'));
-appState.schedule = (scheduleRes.events || []).map(e => normalizeEvent(e, 'schedule'));
-appState.replays = (replaysRes.replays || []).map(r => normalizeReplay(r));
-const total = appState.streams.length + appState.schedule.length + appState.replays.length;
-dot.style.background = '#10b981';
-statusText.textContent = เชื่อมต่อสำเร็จ (${total} รายการ);
-// Single Match Lock Mode (?watch=ID)
-if (lockedWatch) {
-const pool = [...appState.streams, ...appState.replays, ...appState.schedule];
-const found = pool.find(item => item.id === lockedWatch);
-if (found) {
-openWatchPlayer(found, 0, true);
-} else {
-document.getElementById('watchSection').classList.add('active');
-document.getElementById('watchTitle').textContent = 'ไม่พบรายการแข่งขันนี้';
-document.getElementById('watchSub').textContent = 'ลิงก์อาจไม่ถูกต้องหรือรายการสิ้นสุดแล้ว';
-document.getElementById('videoStage').innerHTML = <div class="video-empty">ไม่พบสัญญาณถ่ายทอดสดสำหรับลิงก์นี้</div>;
-}
-return;
-}
-updateHeroAndTicker();
-renderAllSections();
-} catch (err) {
-dot.style.background = '#e10600';
-statusText.textContent = 'ไม่สามารถโหลดข้อมูล API ได้';
-}
-};
-function updateHeroAndTicker() {
-const heroSection = document.getElementById('heroSection');
-if (lockedCat || lockedWatch) {
-heroSection.style.display = 'none';
-return;
-}
-// Featured item: Prefer Live Stream -> Next Upcoming F1/Motorsport -> Latest F1 Replay
-const upcomingList = appState.schedule.filter(e => e.state === 'upcoming');
-const nextEvent = upcomingList[0] || null;
-const featured = appState.streams[0] || nextEvent || appState.replays[0];
-if (featured) {
-const badge = document.getElementById('heroBadge');
-if (featured.state === 'live') {
-badge.className = 'pill-live';
-badge.innerHTML = ' LIVE NOW';
-} else if (featured.state === 'replay') {
-badge.className = 'pill-live replay';
-badge.innerHTML = ' LATEST REPLAY';
-} else {
-badge.className = 'pill-live upcoming';
-badge.innerHTML = ' UPCOMING SESSION';
-}
-document.getElementById('heroSeries').textContent = featured.seriesName;
-document.getElementById('heroTitle').textContent = featured.title;
-document.getElementById('heroDesc').textContent = ${formatThaiDateTime(featured.start)} • รับชมผ่านระบบ (F1) Discord FootShop26/27;
-document.getElementById('heroWatchBtn').onclick = () => openWatchPlayer(featured, 0, false);
-document.getElementById('heroShareBtn').onclick = () => copyShareUrl('watch', featured.id);
-document.getElementById('tickerText').textContent =
-${featured.seriesName}: ${featured.title} (${formatThaiDateTime(featured.start)}) • เข้าร่วมกลุ่ม Discord FootShop26/27 เพื่อรับอัปเดตสด;
-}
-if (nextEvent && nextEvent.start) {
-document.getElementById('nextEventName').textContent = nextEvent.title;
-appState.nextTargetTime = new Date(nextEvent.start).getTime();
-} else {
-document.getElementById('nextEventName').textContent = 'ติดตามอัปเดตตารางแข่ง';
-appState.nextTargetTime = null;
-}
-}
-// Countdown Clock
-setInterval(() => {
-const timerEl = document.getElementById('countdownTimer');
-if (!appState.nextTargetTime || isNaN(appState.nextTargetTime)) {
-timerEl.textContent = 'READY';
-return;
-}
-const diff = appState.nextTargetTime - Date.now();
-if (diff <= 0) {
-timerEl.textContent = 'LIVE / STARTED';
-return;
-}
-const hrs = Math.floor(diff / 3600000);
-const mins = Math.floor((diff % 3600000) / 60000);
-const secs = Math.floor((diff % 60000) / 1000);
-timerEl.textContent =
-String(hrs).padStart(2, '0') + ':' +
-String(mins).padStart(2, '0') + ':' +
-String(secs).padStart(2, '0');
-}, 1000);
-function filterList(list) {
-const q = appState.search.trim().toLowerCase();
-if (!q) return list;
-return list.filter(item =>
-item.title.toLowerCase().includes(q) ||
-item.seriesName.toLowerCase().includes(q) ||
-item.weekend.toLowerCase().includes(q)
-);
-}
-function renderAllSections() {
-renderStreams();
-renderSchedule();
-renderReplays();
-}
-function renderStreams() {
-const grid = document.getElementById('streamsGrid');
-const list = filterList(appState.streams);
-if (list.length === 0) {
-grid.innerHTML = <div class="empty-state" style="grid-column:1/-1;">ขณะนี้ยังไม่มีรายการถ่ายทอดสด สามารถตรวจสอบเวลาแข่งในตารางด้านล่างหรือดูย้อนหลังได้ทันที</div>;
-return;
-}
-grid.innerHTML = list.map(item => <article class="media-card"> <div class="card-banner ${item.seriesKey === 'f1' ? 'f1-theme' : ''}"> <div class="card-banner-top"> <span class="series-tag">${item.seriesName}</span> <span class="pill-live"><span class="pulse-dot"></span> LIVE</span> </div> <div style="font-size:12px; color:#cbd5e1;">${formatThaiDateTime(item.start)}</div> </div> <div class="card-body"> <div> <div class="card-title">${item.title}</div> <div class="card-meta">ถ่ายทอดสดโดย (F1) Discord FootShop26/27</div> </div> <div class="card-actions"> <button type="button" class="btn-card-play" onclick="playItemById('streams', '${item.id}')">รับชมสด</button> <button type="button" class="btn-admin-share admin-only" onclick="copyShareUrl('watch', '${item.id}')">แชร์คู่นี้</button> </div> </div> </article>).join('');
-}
-function renderSchedule() {
-const container = document.getElementById('scheduleContainer');
-const list = filterList(appState.schedule);
-if (list.length === 0) {
-container.innerHTML = <div class="empty-state" style="grid-column:1/-1;">ไม่พบข้อมูลตารางการแข่งขัน</div>;
-return;
-}
-// Group events by calendar date
-const grouped = {};
-list.forEach(ev => {
-const dayKey = ev.start ? ev.start.slice(0, 10) : 'unknown';
-if (!grouped[dayKey]) grouped[dayKey] = [];
-grouped[dayKey].push(ev);
-});
-const dayKeys = Object.keys(grouped).sort();
-container.innerHTML = dayKeys.map(dayKey => {
-const events = grouped[dayKey];
-const headerText = formatDayHeader(events[0].start);
-const rowsHtml = events.map(ev => {
-const isLive = ev.state === 'live';
-const isUpcoming = ev.state === 'upcoming';
-const tagClass = isLive ? 'live' : (isUpcoming ? 'upcoming' : '');
-const tagLabel = isLive ? 'LIVE NOW' : (isUpcoming ? 'UPCOMING' : 'FINISHED');
-return <div class="session-row"> <div class="session-left"> <span class="session-time">${formatShortTime(ev.start)}</span> <div class="session-info"> <div class="session-name" title="${ev.title}">${ev.title}</div> <div class="session-series">${ev.seriesName}</div> </div> </div> <div class="session-right"> <span class="state-tag ${tagClass}">${tagLabel}</span> <button type="button" class="btn-mini-watch" onclick="playItemById('schedule', '${ev.id}')">เปิดดู</button> <button type="button" class="btn-admin-share admin-only" style="padding:3px 7px; font-size:11px;" onclick="copyShareUrl('watch', '${ev.id}')">แชร์</button> </div> </div>;
-}).join('');
-return <div class="day-card"> <div class="day-header"> <span>${headerText}</span> <span style="font-size:11px; color:#94a3b8;">${events.length} รายการ</span> </div> <div>${rowsHtml}</div> </div>;
-}).join('');
-}
-function renderReplays() {
-const grid = document.getElementById('replaysGrid');
-const list = filterList(appState.replays);
-if (list.length === 0) {
-grid.innerHTML = <div class="empty-state" style="grid-column:1/-1;">ไม่พบรายการวิดีโอย้อนหลัง</div>;
-return;
-}
-grid.innerHTML = list.map(rp => <article class="media-card"> <div class="card-banner ${rp.seriesKey === 'f1' ? 'f1-theme' : ''}"> <div class="card-banner-top"> <span class="series-tag">${rp.seriesName}</span> <span class="pill-live replay">${rp.minutes ? rp.minutes + ' MIN' : 'REPLAY'}</span> </div> <div style="font-size:12px; color:#cbd5e1;">${formatThaiDateTime(rp.start)}</div> </div> <div class="card-body"> <div> <div class="card-title">${rp.title}</div> <div class="card-meta">${rp.feeds.length} ช่องสัญญาณ • ย้อนหลังเต็มรายการ</div> </div> <div class="card-actions"> <button type="button" class="btn-card-play replay-btn" onclick="playItemById('replays', '${rp.id}')">ดูย้อนหลัง</button> <button type="button" class="btn-admin-share admin-only" onclick="copyShareUrl('watch', '${rp.id}')">แชร์คู่นี้</button> </div> </div> </article>).join('');
-}
-// ==========================================
-// 5. Video Player Controls
-// ==========================================
-window.playItemById = function (group, id) {
-const item = (appState[group] || []).find(x => x.id === id);
-if (item) {
-openWatchPlayer(item, 0, false);
-}
-};
-function openWatchPlayer(item, feedIndex = 0, isSingleLock = false) {
-appState.activeItem = item;
-appState.activeFeedIdx = feedIndex;
-const section = document.getElementById('watchSection');
-const badge = document.getElementById('watchBadge');
-const seriesEl = document.getElementById('watchSeries');
-const titleEl = document.getElementById('watchTitle');
-const subEl = document.getElementById('watchSub');
-const feedBtns = document.getElementById('feedButtons');
-const sourceBtn = document.getElementById('btnAdminSource');
-const shareBtn = document.getElementById('btnAdminShareItem');
-const closeBtn = document.getElementById('btnCloseWatch');
-const stage = document.getElementById('videoStage');
-section.classList.add('active');
-closeBtn.style.display = isSingleLock ? 'none' : 'inline-flex';
-if (item.state === 'live') {
-badge.className = 'pill-live';
-badge.innerHTML = ' LIVE NOW';
-} else if (item.state === 'replay') {
-badge.className = 'pill-live replay';
-badge.innerHTML = ' REPLAY VOD';
-} else {
-badge.className = 'pill-live upcoming';
-badge.innerHTML = ' SCHEDULED';
-}
-seriesEl.textContent = item.seriesName;
-titleEl.textContent = item.title;
-subEl.textContent = หมวดหมู่: ${item.seriesName} • ${formatThaiDateTime(item.start)};
-const selectedFeed = item.feeds[feedIndex];
-sourceBtn.href = (selectedFeed && selectedFeed.embed) ? selectedFeed.embed : (item.page || '#');
-shareBtn.onclick = () => copyShareUrl('watch', item.id);
-if (item.feeds && item.feeds.length > 0) {
-feedBtns.innerHTML = item.feeds.map((f, idx) => <button type="button" class="ctrl-btn ${idx === feedIndex ? 'active-feed' : ''}" onclick="switchWatchFeed(${idx})"> ${f.name || 'Feed ' + (idx + 1)} </button>).join('');
-} else {
-feedBtns.innerHTML = '';
-}
-if (selectedFeed && selectedFeed.embed) {
-let srcUrl = selectedFeed.embed;
-try {
-const parsed = new URL(srcUrl);
-parsed.searchParams.set('autoplay', '1');
-parsed.searchParams.set('mute', appState.isMuted ? '1' : '0');
-srcUrl = parsed.toString();
-} catch (e) {}
-stage.innerHTML = <iframe id="playerIframe" src="${srcUrl}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer" ></iframe>;
-} else {
-stage.innerHTML = <div class="video-empty"> <div style="font-size:17px; font-weight:700; margin-bottom:6px;">ยังไม่มีสัญญาณถ่ายทอดสดสำหรับรายการนี้</div> <div style="font-size:13px; color:#94a3b8;">กำหนดการ: ${formatThaiDateTime(item.start)}</div> </div>;
-}
-if (!isSingleLock) {
-section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-}
-window.switchWatchFeed = function (idx) {
-if (appState.activeItem) {
-openWatchPlayer(appState.activeItem, idx, Boolean(lockedWatch));
-}
-};
-function closeWatchPlayer() {
-const section = document.getElementById('watchSection');
-section.classList.remove('active', 'is-fullscreen');
-document.getElementById('videoStage').innerHTML = '';
-appState.activeItem = null;
-}
-document.getElementById('btnCloseWatch').addEventListener('click', closeWatchPlayer);
-// Sound Toggle Button
-document.getElementById('btnSound').addEventListener('click', () => {
-appState.isMuted = !appState.isMuted;
-const btn = document.getElementById('btnSound');
-btn.textContent = appState.isMuted ? 'เปิดเสียง' : 'ปิดเสียง';
-btn.classList.toggle('sound-active', !appState.isMuted);
-const iframe = document.getElementById('playerIframe');
-if (iframe && iframe.src) {
-try {
-iframe.contentWindow.postMessage({ type: 'mute', muted: appState.isMuted }, '*');
-const u = new URL(iframe.src);
-u.searchParams.set('mute', appState.isMuted ? '1' : '0');
-iframe.src = u.toString();
-} catch (e) {}
-}
-showToast(appState.isMuted ? 'ปิดเสียงแล้ว' : 'เปิดเสียงแล้ว');
-});
-// Fullscreen Toggle Button
-document.getElementById('btnFullscreen').addEventListener('click', () => {
-const section = document.getElementById('watchSection');
-const btn = document.getElementById('btnFullscreen');
-appState.isFullscreen = !appState.isFullscreen;
-if (appState.isFullscreen) {
-section.classList.add('is-fullscreen');
-btn.textContent = 'ออกจากเต็มจอ';
-if (section.requestFullscreen) {
-section.requestFullscreen().catch(() => {});
-}
-} else {
-section.classList.remove('is-fullscreen');
-btn.textContent = 'เต็มจอ';
-if (document.fullscreenElement && document.exitFullscreen) {
-document.exitFullscreen().catch(() => {});
-}
-}
-});
-document.addEventListener('fullscreenchange', () => {
-if (!document.fullscreenElement && appState.isFullscreen) {
-appState.isFullscreen = false;
-document.getElementById('watchSection').classList.remove('is-fullscreen');
-document.getElementById('btnFullscreen').textContent = 'เต็มจอ';
-}
-});
-// Search Input
-document.getElementById('searchInput').addEventListener('input', (e) => {
-appState.search = e.target.value;
-renderAllSections();
-});
-// ==========================================
-// 6. Apply View Lock Modes (?watch= & ?cat=)
-// ==========================================
-function applyViewLocks() {
-const lockBanner = document.getElementById('lockBanner');
-const lockTitle = document.getElementById('lockBannerTitle');
-const lockSub = document.getElementById('lockBannerSub');
-const secStreams = document.getElementById('sec-streams');
-const secSchedule = document.getElementById('sec-schedule');
-const secReplays = document.getElementById('sec-replays');
-const heroSection = document.getElementById('heroSection');
-const topNavLinks = document.getElementById('topNavLinks');
-if (lockedWatch) {
-// Single-Match Lock Mode: Show ONLY the shared match player
-lockBanner.classList.add('active');
-lockTitle.textContent = 'ลิงก์รับชมเฉพาะคู่ • (F1) Discord FootShop26/27';
-lockSub.textContent = 'รับชมได้เฉพาะคู่ที่ได้รับลิงก์';
-heroSection.style.display = 'none';
-topNavLinks.style.display = 'none';
-secStreams.style.display = 'none';
-secSchedule.style.display = 'none';
-secReplays.style.display = 'none';
-} else if (lockedCat && ['streams', 'schedule', 'replays'].includes(lockedCat)) {
-// Single-Category Lock Mode: Show ONLY the shared category
-const catTitles = {
-streams: 'ถ่ายทอดสด (Live Streams)',
-schedule: 'ตารางแข่งขัน (Race Schedule)',
-replays: 'ดูย้อนหลัง (Replays & VODs)'
-};
-lockBanner.classList.add('active');
-lockTitle.textContent = ลิงก์รับชมเฉพาะหมวดหมู่: ${catTitles[lockedCat]};
-lockSub.textContent = 'แสดงรายการเฉพาะหมวดหมู่ที่ได้รับลิงก์';
-heroSection.style.display = 'none';
-topNavLinks.style.display = 'none';
-secStreams.style.display = lockedCat === 'streams' ? 'block' : 'none';
-secSchedule.style.display = lockedCat === 'schedule' ? 'block' : 'none';
-secReplays.style.display = lockedCat === 'replays' ? 'block' : 'none';
-}
-}
-// Initialize App
-setupPWA();
-applyViewLocks();
-refreshAllData();
-})();
+    .section-title {
+      font-family: 'Orbitron', 'Kanit', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      border-left: 4px solid var(--f1-red);
+      padding-left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-2px);
+      border-color: #364563;
+      background: var(--bg-card-hover);
+    }
+
+    .card-banner {
+      height: 115px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #1d2638 0%, #0f1522 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-banner.f1-theme {
+      background: linear-gradient(135deg, #3b0d11
