@@ -7,31 +7,26 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="F1 FootShop26/27" />
-  <title>F1 FootShop26/27 - ศูนย์รวมถ่ายทอดสดมอเตอร์สปอร์ต</title>
+  <title>F1 FootShop26/27</title>
   <link id="pwa-manifest" rel="manifest" href="" />
   <style>
     :root {
       --bg-body: #09080f;
-      --bg-nav: rgba(12, 10, 20, 0.96);
+      --bg-nav: #0c0a14;
       --bg-card: #141122;
-      --bg-card-hover: #1c1830;
+      --bg-card-hover: #1d1832;
       --bg-panel: #171428;
-      --border: #221c38;
-      --border-hover: #3d3266;
+      --border: #27223d;
+      --border-hi: #463d6e;
       --text-main: #f8fafc;
       --text-sub: #9ca3af;
-      --accent-red: #e10600;
-      --accent-red-hover: #ff1e18;
+      --accent-red: #e11d48;
+      --accent-red-hover: #f43f5e;
       --f1-red: #e10600;
-      --f2-blue: #0090d0;
-      --f3-orange: #ff5500;
-      --f1-academy: #c026d3;
-      --porsche-red: #d92323;
       --discord-blurple: #5865F2;
       --discord-hover: #4752c4;
       --green: #10b981;
       --amber: #f59e0b;
-      --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     * {
@@ -41,41 +36,40 @@
     }
 
     body {
-      font-family: var(--font-family);
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       line-height: 1.5;
-      overflow-x: hidden;
     }
 
     /* Navbar */
     .navbar {
-      background: var(--bg-nav);
+      background: rgba(12, 10, 20, 0.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
     }
 
     .nav-inner {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
@@ -84,17 +78,16 @@
       color: #fff;
       font-weight: 900;
       font-size: 16px;
-      padding: 5px 12px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 16px rgba(225, 6, 0, 0.5);
+      padding: 5px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 14px rgba(225, 6, 0, 0.45);
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: #fff;
-      letter-spacing: -0.2px;
     }
 
     .brand-sub {
@@ -111,7 +104,6 @@
       border-radius: 50%;
       background: var(--amber);
       display: inline-block;
-      box-shadow: 0 0 8px var(--amber);
     }
 
     .nav-links {
@@ -124,22 +116,16 @@
       background: transparent;
       border: none;
       color: #cbd5e1;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .nav-link-btn:hover, .nav-link-btn.active {
+    .nav-link-btn:hover {
       color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-link-btn.active {
-      border-bottom: 2px solid var(--accent-red);
-      border-radius: 8px 8px 0 0;
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .nav-right {
@@ -149,95 +135,74 @@
       flex-wrap: wrap;
     }
 
-    .search-box-wrapper {
-      position: relative;
-    }
-
     .search-box {
-      background: #0d0b16;
+      background: #09080f;
       border: 1px solid var(--border);
       color: #fff;
-      padding: 8px 12px 8px 32px;
+      padding: 8px 12px;
       border-radius: 8px;
       font-size: 13px;
-      width: 190px;
+      width: 175px;
       outline: none;
-      transition: all 0.2s;
     }
 
     .search-box:focus {
       border-color: var(--accent-red);
-      box-shadow: 0 0 8px rgba(225, 6, 0, 0.25);
-      width: 220px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-sub);
-      font-size: 12px;
-      pointer-events: none;
     }
 
     .btn-install {
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(16, 185, 129, 0.16);
       color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 8px 14px;
-      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 9px 13px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
     }
 
     .btn-install:hover {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.28);
     }
 
     .btn-discord {
       background: var(--discord-blurple);
       color: #fff;
       text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 4px 12px rgba(88, 101, 242, 0.25);
-      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(88, 101, 242, 0.35);
+      transition: background 0.15s;
     }
 
     .btn-discord:hover {
       background: var(--discord-hover);
-      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.4);
     }
 
     .btn-share-match {
-      background: rgba(245, 158, 11, 0.12);
+      background: rgba(245, 158, 11, 0.18);
       color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 8px 14px;
-      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 9px 14px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
     }
 
     .btn-share-match:hover {
-      background: rgba(245, 158, 11, 0.22);
+      background: rgba(245, 158, 11, 0.3);
       color: #fff;
     }
 
@@ -245,15 +210,14 @@
       background: var(--accent-red);
       color: #fff;
       border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
     }
 
     .btn-fullscreen:hover {
@@ -262,14 +226,13 @@
 
     /* Notice Bar */
     .notice-bar {
-      background: #f59e0b;
-      color: #09080f;
-      padding: 8px 16px;
-      font-size: 12.5px;
+      background: linear-gradient(90deg, #eab308 0%, #f59e0b 100%);
+      color: #111827;
+      padding: 7px 16px;
+      font-size: 12px;
       font-weight: 800;
       text-align: center;
-      letter-spacing: 0.2px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
     }
 
     .main-wrap {
@@ -287,8 +250,8 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent-red);
       border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
     }
 
     .lock-banner.active {
@@ -296,7 +259,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* Video Player Section */
@@ -307,7 +270,7 @@
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 26px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
 
     .watch-section.active {
@@ -340,7 +303,7 @@
     }
 
     .watch-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: #fff;
     }
@@ -378,17 +341,17 @@
       left: 14px;
       z-index: 20;
       background: rgba(9, 8, 15, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       pointer-events: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
 
     .player-credit-logo {
@@ -415,39 +378,38 @@
       aspect-ratio: auto;
     }
 
-    /* Badges */
+    /* Pills & Chips */
     .pill-badge {
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      letter-spacing: 0.3px;
     }
 
     .pill-live {
-      background: rgba(225, 6, 0, 0.2);
-      color: #ff4d47;
-      border: 1px solid rgba(225, 6, 0, 0.5);
+      background: rgba(225, 29, 72, 0.24);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.5);
     }
 
     .pill-upcoming {
-      background: rgba(245, 158, 11, 0.16);
+      background: rgba(245, 158, 11, 0.2);
       color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
     .pill-replay {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
       color: #38bdf8;
       border: 1px solid rgba(56, 189, 248, 0.4);
     }
 
     .cat-chip {
-      background: rgba(124, 58, 237, 0.22);
-      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(124, 58, 237, 0.28);
+      border: 1px solid rgba(167, 139, 250, 0.4);
       color: #ede9fe;
       font-size: 11px;
       font-weight: 700;
@@ -465,8 +427,8 @@
       min-height: 310px;
       display: flex;
       align-items: flex-end;
-      background: #100d1d;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      background: #120f20;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
     }
 
     .hero-bg-img {
@@ -475,8 +437,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.65;
-      transition: opacity 0.4s ease;
+      opacity: 0.78;
     }
 
     .hero-overlay {
@@ -484,7 +445,7 @@
       z-index: 2;
       width: 100%;
       padding: 28px 24px;
-      background: linear-gradient(180deg, rgba(9, 8, 15, 0.2) 0%, rgba(9, 8, 15, 0.95) 100%);
+      background: linear-gradient(90deg, rgba(9, 8, 15, 0.94) 0%, rgba(9, 8, 15, 0.72) 55%, rgba(9, 8, 15, 0.35) 100%);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -493,22 +454,21 @@
     }
 
     .hero-content {
-      max-width: 760px;
+      max-width: 720px;
     }
 
     .hero-title {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       color: #fff;
-      margin: 10px 0 6px;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
+      margin: 8px 0 6px;
+      line-height: 1.18;
     }
 
     .hero-meta {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      margin-bottom: 18px;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 16px;
     }
 
     .hero-actions {
@@ -522,28 +482,24 @@
       background: var(--accent-red);
       color: #fff;
       border: none;
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(225, 6, 0, 0.4);
-      transition: all 0.2s;
     }
 
     .btn-primary-red:hover {
       background: var(--accent-red-hover);
-      box-shadow: 0 4px 18px rgba(225, 6, 0, 0.55);
     }
 
     .hero-timer-card {
       background: rgba(12, 10, 20, 0.9);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-hi);
       border-radius: 14px;
       padding: 14px 20px;
       text-align: center;
       min-width: 220px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .hero-timer-label {
@@ -557,21 +513,21 @@
       font-size: 12px;
       color: #e2e8f0;
       margin: 4px 0;
-      max-width: 200px;
+      max-width: 220px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .hero-timer-clock {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: #fff;
     }
 
-    /* Section Blocks */
+    /* Sections */
     .section-block {
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .section-header {
@@ -579,33 +535,54 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .section-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .section-title::before {
       content: '';
       width: 4px;
-      height: 19px;
+      height: 18px;
       border-radius: 4px;
       background: var(--accent-red);
       display: inline-block;
     }
 
-    /* Cards */
+    .upcoming-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .up-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .up-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hi);
+      background: var(--bg-card-hover);
+    }
+
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
     }
 
     .media-card {
@@ -616,21 +593,63 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .media-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      border-color: var(--border-hi);
       background: var(--bg-card-hover);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .series-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .series-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-red);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .series-badge-tag {
+      background: rgba(9, 8, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .btn-back-series {
+      background: #201c36;
+      color: #fff;
+      border: 1px solid var(--border-hi);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-back-series:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
     }
 
     .card-thumb-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #120e22;
+      background: #181428;
       overflow: hidden;
     }
 
@@ -639,18 +658,13 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .media-card:hover .card-thumb-img {
-      transform: scale(1.03);
     }
 
     .card-thumb-top {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -660,23 +674,23 @@
 
     .card-thumb-bottom {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.85);
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.84);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 5px;
       pointer-events: none;
     }
 
     .card-body {
-      padding: 14px 16px 16px;
+      padding: 13px 14px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 11px;
       flex: 1;
     }
 
@@ -684,7 +698,7 @@
       font-size: 15px;
       font-weight: 700;
       color: #fff;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .card-sub {
@@ -693,50 +707,37 @@
       margin-top: 3px;
     }
 
+    .card-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
     .btn-card-play {
-      width: 100%;
+      flex: 1;
       background: var(--accent-red);
       color: #fff;
       border: none;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s;
     }
 
     .btn-card-play:hover {
       background: var(--accent-red-hover);
     }
 
-    /* Upcoming Strip */
-    .upcoming-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+    .btn-card-play.replay-btn {
+      background: #201c36;
+      border: 1px solid #352f54;
     }
 
-    .up-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: all 0.2s;
+    .btn-card-play.replay-btn:hover {
+      background: #2d274a;
     }
 
-    .up-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover);
-      background: var(--bg-card-hover);
-    }
-
-    /* Schedule Section */
     .schedule-days {
       display: flex;
       flex-direction: column;
@@ -751,25 +752,23 @@
     }
 
     .day-group-header {
-      background: #171328;
-      padding: 12px 18px;
-      font-size: 13.5px;
+      background: #181429;
+      padding: 10px 16px;
+      font-size: 13px;
       font-weight: 800;
-      color: #f1f5f9;
+      color: #e2e8f0;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
 
     .schedule-row {
-      padding: 12px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: background 0.15s;
     }
 
     .schedule-row:last-child {
@@ -783,7 +782,7 @@
     .schedule-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
       flex: 1;
     }
@@ -794,7 +793,7 @@
       color: #e2e8f0;
       background: #0b0912;
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 7px;
       flex-shrink: 0;
     }
@@ -808,16 +807,22 @@
       text-overflow: ellipsis;
     }
 
+    .schedule-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .btn-row-watch {
       background: #201c36;
       color: #fff;
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 7px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .btn-row-watch:hover {
@@ -825,157 +830,20 @@
       border-color: var(--accent-red);
     }
 
-    /* REPLAY SERIES SECTION (หมวดหมู่ซีรีส์รีเพลย์ตามแบบ api หลัก) */
-    .series-nav {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .series-tab-btn {
-      background: #141122;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .series-tab-btn:hover {
-      background: #1c1830;
-      color: #fff;
-    }
-
-    .series-tab-btn.active {
-      background: var(--accent-red);
-      border-color: var(--accent-red);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(225, 6, 0, 0.3);
-    }
-
-    .series-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .series-box-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: all 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .series-box-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--accent-color, var(--accent-red));
-    }
-
-    .series-box-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      background: var(--bg-card-hover);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-    }
-
-    .series-box-logo-area {
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .series-logo-text {
-      font-size: 28px;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: -0.5px;
-    }
-
-    .series-box-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .series-box-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .series-box-count {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .series-box-badge {
-      align-self: flex-start;
-      font-size: 10px;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.07);
-      padding: 2px 7px;
-      border-radius: 5px;
-      color: #e2e8f0;
-    }
-
-    /* Back to series button */
-    .btn-back-series {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      margin-bottom: 12px;
-      transition: all 0.2s;
-    }
-
-    .btn-back-series:hover {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-    }
-
     .empty-state {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 28px;
+      padding: 24px;
       text-align: center;
       color: var(--text-sub);
       font-size: 14px;
     }
 
-    /* Footer */
     .footer {
       background: var(--bg-nav);
       border-top: 1px solid var(--border);
-      padding: 24px 16px;
+      padding: 22px 16px;
       margin-top: auto;
     }
 
@@ -986,7 +854,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       font-size: 13px;
       color: var(--text-sub);
     }
@@ -1005,15 +873,14 @@
       transform: translateX(-50%) translateY(80px);
       background: var(--green);
       color: #fff;
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       z-index: 10000;
       opacity: 0;
-      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: all 0.25s ease;
       pointer-events: none;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
     }
 
     .toast.show {
@@ -1022,7 +889,8 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links, .search-box-wrapper {
+      .nav-links,
+      .search-box {
         display: none;
       }
       .hero-title {
@@ -1032,14 +900,14 @@
         width: 100%;
       }
       .schedule-title {
-        max-width: 160px;
+        max-width: 165px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Top Navbar -->
   <nav class="navbar">
     <div class="nav-inner">
       <div class="brand-box" onclick="resetToHome()">
@@ -1054,17 +922,14 @@
       </div>
 
       <div class="nav-links" id="topNavLinks">
-        <button type="button" class="nav-link-btn" id="nav-streams" onclick="scrollToSection('sec-streams')">ถ่ายทอดสด</button>
-        <button type="button" class="nav-link-btn" id="nav-upcoming" onclick="scrollToSection('sec-upcoming')">ขึ้นมา</button>
-        <button type="button" class="nav-link-btn" id="nav-schedule" onclick="scrollToSection('sec-schedule')">ตารางแข่ง</button>
-        <button type="button" class="nav-link-btn" id="nav-replays" onclick="scrollToSection('sec-replays')">รีเพลย์</button>
+        <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-streams')">ถ่ายทอดสด</button>
+        <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-upcoming')">ขึ้นมา</button>
+        <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-schedule')">ตารางแข่ง</button>
+        <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-replays')">รีเพลย์</button>
       </div>
 
       <div class="nav-right">
-        <div class="search-box-wrapper">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-box" placeholder="ค้นหารายการ..." />
-        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="ค้นหารายการ..." />
         <button type="button" class="btn-install" onclick="triggerInstallApp()">ติดตั้งแอป</button>
         <a href="https://discord.gg/5FC6pMDnAe" target="_blank" rel="noopener noreferrer" class="btn-discord">
           เข้าร่วมดิสคอร์ด
@@ -1183,7 +1048,7 @@
     <!-- 3. Race Schedule -->
     <section class="section-block" id="sec-schedule">
       <div class="section-header">
-        <h2 class="section-title">กิจกรรมที่จะเกิดขึ้น (ตารางแข่งขัน)</h2>
+        <h2 class="section-title">กิจกรรมที่จะเกิดขึ้น</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn-install" style="padding:6px 12px; font-size:12px;" onclick="triggerInstallApp()">ติดตั้งแอป</button>
           <a href="https://discord.gg/5FC6pMDnAe" target="_blank" rel="noopener noreferrer" class="btn-discord" style="padding:6px 12px; font-size:12px;">
@@ -1196,41 +1061,22 @@
       </div>
     </section>
 
-    <!-- 4. Replays (หมวดหมู่รีเพลย์แยกซีรีส์ตาม API หลัก) -->
+    <!-- 4. Replays (Series Cards First -> Drill Down to Selected Series) -->
     <section class="section-block" id="sec-replays">
       <div class="section-header">
-        <h2 class="section-title">รีเพลย์การแข่งขัน (Replays)</h2>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <h2 class="section-title" id="replaysSectionTitle">รีเพลย์ • เลือกซีรีส์</h2>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" id="replaysHeaderActions">
+          <button type="button" class="btn-back-series" id="btnBackToSeries" style="display:none;" onclick="clearSelectedReplaySeries()">
+            ← กลับไปเลือกซีรีส์ทั้งหมด
+          </button>
           <button type="button" class="btn-install" style="padding:6px 12px; font-size:12px;" onclick="triggerInstallApp()">ติดตั้งแอป</button>
           <a href="https://discord.gg/5FC6pMDnAe" target="_blank" rel="noopener noreferrer" class="btn-discord" style="padding:6px 12px; font-size:12px;">
             เข้าร่วมดิสคอร์ด
           </a>
         </div>
       </div>
-
-      <!-- Navigation filters -->
-      <div class="series-nav" id="seriesNavTabs">
-        <button class="series-tab-btn active" onclick="switchSeriesView('all')">ซีรีส์ทั้งหมด</button>
-        <button class="series-tab-btn" onclick="switchSeriesView('f1')">สูตร 1 (F1)</button>
-        <button class="series-tab-btn" onclick="switchSeriesView('f2')">สูตร 2 (F2)</button>
-        <button class="series-tab-btn" onclick="switchSeriesView('f3')">สูตร 3 (F3)</button>
-        <button class="series-tab-btn" onclick="switchSeriesView('f1academy')">F1 Academy</button>
-        <button class="series-tab-btn" onclick="switchSeriesView('porsche')">Porsche Supercup</button>
-        <button class="series-tab-btn" onclick="switchSeriesView('other')">อื่นๆ</button>
-      </div>
-
-      <div id="seriesViewContainer">
-        <!-- Series box cards showing counts -->
-        <div class="series-grid" id="seriesGridBoxes"></div>
-      </div>
-
-      <!-- Detail view for selected series replays -->
-      <div id="seriesDetailView" style="display: none;">
-        <button class="btn-back-series" onclick="backToSeriesGrid()">← กลับไปเลือกซีรีส์</button>
-        <div class="section-header" style="margin-bottom: 12px;">
-          <h3 id="seriesDetailTitle" style="font-size:16px; font-weight:800; color:#fff;">-</h3>
-        </div>
-        <div class="grid-cards" id="replaysGrid"></div>
+      <div class="grid-cards" id="replaysGrid">
+        <div class="empty-state" style="grid-column:1/-1;">กำลังโหลดซีรีส์รีเพลย์...</div>
       </div>
     </section>
   </main>
@@ -1256,17 +1102,25 @@
 
   <script>
     (function () {
-      const DISCORD_INVITE = 'https://discord.gg/5FC6pMDnAe';
       const ARCHIVE_247_URL = 'https://racinglap.net/live/archive-247';
       const ORIGIN_HOST = 'https://racinglap.net';
 
       // ==========================================
-      // API Endpoints
+      // API Endpoints (คงเดิม ไม่กระทบ API)
       // ==========================================
       const API = {
         schedule: 'https://racinglap.net/api/v1/schedule.json',
         streams: 'https://racinglap.net/api/v1/streams.json',
         replays: 'https://racinglap.net/api/v1/replays.json'
+      };
+
+      // ==========================================
+      // รูปภาพประกอบจากภาพที่สร้างไว้ (Fallback เมื่อ API ไม่มีรูป)
+      // ==========================================
+      const ARTWORK = {
+        heroUi: 'image_generation_content/804696461574055568',
+        replayUi: 'image_generation_content/12435278720994964855',
+        raceAction: 'image_generation_content/7124858318525011354'
       };
 
       const urlParams = new URLSearchParams(window.location.search);
@@ -1277,19 +1131,18 @@
         streams: [],
         schedule: [],
         replays: [],
+        selectedReplaySeries: null,
         search: '',
         activeItem: null,
         isFullscreen: false,
-        nextTargetTime: null,
-        selectedSeriesKey: 'all' // 'all', 'f1', 'f2', 'f3', 'f1academy', 'porsche', 'other'
+        nextTargetTime: null
       };
 
-      // Artwork generators matching the design aesthetic
       function createLogoSvgDataUrl() {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-          <rect width="512" height="512" rx="96" fill="#09080f"/>
+          <rect width="512" height="512" rx="96" fill="#0d0b16"/>
           <rect x="64" y="136" width="384" height="240" rx="36" fill="#e10600"/>
-          <text x="256" y="302" font-family="'Segoe UI',Arial,sans-serif" font-size="148" font-weight="900" fill="#ffffff" text-anchor="middle">F1</text>
+          <text x="256" y="302" font-family="Arial,sans-serif" font-size="148" font-weight="900" fill="#ffffff" text-anchor="middle">F1</text>
         </svg>`;
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
@@ -1367,13 +1220,28 @@
 
       window.resetToHome = function () {
         if (lockedWatch || lockedCat) return;
+        appState.selectedReplaySeries = null;
+        renderReplays();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      function sanitizeCategoryLabel(rawName) {
+      function sanitizeCategoryLabel(rawName, seriesKey) {
+        const key = String(seriesKey || '').toLowerCase();
+        const seriesMap = {
+          f1: 'สูตร 1 (Formula 1)',
+          f2: 'สูตร 2 (Formula 2)',
+          f3: 'สูตร 3 (Formula 3)',
+          f1academy: 'เอฟวัน อะคาเดมี (F1 Academy)',
+          'f1-academy': 'เอฟวัน อะคาเดมี (F1 Academy)',
+          porsche: 'ปอร์เช่ ซูเปอร์คัพ (Porsche Supercup)',
+          supercup: 'ปอร์เช่ ซูเปอร์คัพ (Porsche Supercup)'
+        };
+        if (seriesMap[key]) return seriesMap[key];
+
         if (!rawName || typeof rawName !== 'string') return 'อื่นๆ';
         const trimmed = rawName.trim();
-        if (!trimmed || trimmed.toLowerCase() === 'motorsport' || trimmed.toLowerCase() === 'other' || trimmed.toLowerCase() === 'unknown' || trimmed.toLowerCase() === 'show') {
+        const ignored = ['motorsport', 'other', 'unknown', 'show'];
+        if (!trimmed || ignored.includes(trimmed.toLowerCase())) {
           return 'อื่นๆ';
         }
         return trimmed;
@@ -1383,7 +1251,7 @@
         if (!u || typeof u !== 'string') return '';
         const clean = u.trim();
         if (!clean) return '';
-        if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('data:')) {
+        if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('data:') || clean.startsWith('image_generation_content/')) {
           return clean;
         }
         if (clean.startsWith('//')) {
@@ -1392,47 +1260,65 @@
         return ORIGIN_HOST + (clean.startsWith('/') ? clean : '/' + clean);
       }
 
-      // Generate dynamic race artwork matching series style
-      function createCardArtwork(labelText, accentColor, bgStyle = '') {
-        const safeLabel = String(labelText || 'อื่นๆ').slice(0, 22);
-        const col = accentColor || '#e10600';
+      function createSeriesArtwork(labelText, seriesKey, accentColor) {
+        const safeLabel = String(labelText || 'อื่นๆ').slice(0, 26);
+        const key = String(seriesKey || '').toLowerCase();
+        let tagText = 'MOTORSPORT';
+        let gradStart = '#1f1836';
+        let gradEnd = accentColor || '#e11d48';
+
+        if (key === 'f1' || safeLabel.includes('1')) {
+          tagText = 'FORMULA 1';
+          gradStart = '#1b0b10';
+          gradEnd = '#e10600';
+        } else if (key === 'f2' || safeLabel.includes('2')) {
+          tagText = 'FORMULA 2';
+          gradStart = '#0b172a';
+          gradEnd = '#0284c7';
+        } else if (key === 'f3' || safeLabel.includes('3')) {
+          tagText = 'FORMULA 3';
+          gradStart = '#1f110b';
+          gradEnd = '#ea580c';
+        } else if (key.includes('academy') || safeLabel.includes('อะคาเดมี')) {
+          tagText = 'F1 ACADEMY';
+          gradStart = '#1a0b2e';
+          gradEnd = '#9333ea';
+        } else if (key.includes('porsche') || safeLabel.includes('ปอร์เช่')) {
+          tagText = 'PORSCHE SUPERCUP';
+          gradStart = '#18181b';
+          gradEnd = '#dc2626';
+        }
+
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
           <defs>
-            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0f0c1b"/>
-              <stop offset="60%" stop-color="#080611"/>
-              <stop offset="100%" stop-color="${col}"/>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${gradStart}"/>
+              <stop offset="58%" stop-color="#0d0a18"/>
+              <stop offset="100%" stop-color="${gradEnd}"/>
             </linearGradient>
-            <pattern id="gridPat" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.04"/>
-            </pattern>
           </defs>
-          <rect width="640" height="360" fill="url(#bgGrad)"/>
-          <rect width="640" height="360" fill="url(#gridPat)"/>
-          <path d="M 0 360 L 250 360 L 400 0 L 0 0 Z" fill="${col}" fill-opacity="0.08"/>
-          <rect x="24" y="24" width="100" height="32" rx="6" fill="#e10600"/>
-          <text x="74" y="46" font-family="'Segoe UI',sans-serif" font-size="18" font-weight="900" fill="#ffffff" text-anchor="middle">F1</text>
-          <text x="320" y="170" font-family="'Segoe UI',sans-serif" font-size="30" font-weight="900" fill="#ffffff" text-anchor="middle">${safeLabel}</text>
-          <text x="320" y="206" font-family="'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#9ca3af" text-anchor="middle">F1 FOOTSHOP26/27 • MOTORSPORT</text>
-          <line x1="260" y1="225" x2="380" y2="225" stroke="${col}" stroke-width="3" stroke-linecap="round"/>
+          <rect width="640" height="360" fill="url(#bg)"/>
+          <rect x="28" y="26" width="112" height="36" rx="8" fill="#e10600"/>
+          <text x="84" y="51" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#ffffff" text-anchor="middle">F1</text>
+          <text x="320" y="138" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#cbd5e1" letter-spacing="2" text-anchor="middle">${tagText}</text>
+          <text x="320" y="186" font-family="Arial,sans-serif" font-size="30" font-weight="900" fill="#ffffff" text-anchor="middle">${safeLabel}</text>
+          <text x="320" y="226" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#94a3b8" text-anchor="middle">F1 FootShop26/27</text>
         </svg>`;
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
-      function getSeriesKey(raw) {
-        const s = (raw.series && raw.series.key) ? String(raw.series.key).toLowerCase() : 'other';
-        const name = (raw.series && raw.series.name) ? String(raw.series.name).toLowerCase() : '';
-        const title = (raw.title || raw.session || '').toLowerCase();
-
-        if (s === 'f1' || name.includes('f1') || name.includes('formula 1') || title.includes('formula 1') || title.includes('f1 ')) return 'f1';
-        if (s === 'f2' || name.includes('f2') || name.includes('formula 2') || title.includes('formula 2') || title.includes('f2 ')) return 'f2';
-        if (s === 'f3' || name.includes('f3') || name.includes('formula 3') || title.includes('formula 3') || title.includes('f3 ')) return 'f3';
-        if (name.includes('academy') || title.includes('academy')) return 'f1academy';
-        if (name.includes('porsche') || title.includes('porsche') || title.includes('supercup')) return 'porsche';
-        return 'other';
+      function getFallbackImageByContext(seriesKey, categoryLabel, type, isF1) {
+        const key = String(seriesKey || '').toLowerCase();
+        if (type === 'streams' || type === 'schedule' || isF1 || key === 'f1') {
+          return ARTWORK.raceAction;
+        }
+        if (type === 'replays') {
+          return ARTWORK.replayUi;
+        }
+        return createSeriesArtwork(categoryLabel, seriesKey, isF1 ? '#e10600' : '#4338ca');
       }
 
-      function extractImageUrl(raw, categoryLabel, seriesKey) {
+      function extractImageUrl(raw, categoryLabel, seriesKey, type, isF1) {
         const s = raw.series || {};
         const firstFeed = Array.isArray(raw.feeds) && raw.feeds.length > 0 ? raw.feeds[0] : {};
         const candidates = [
@@ -1445,30 +1331,21 @@
           const norm = normalizeAssetUrl(c);
           if (norm) return norm;
         }
-
-        const colors = {
-          f1: '#e10600',
-          f2: '#0090d0',
-          f3: '#ff5500',
-          f1academy: '#c026d3',
-          porsche: '#d92323',
-          other: '#5b21b6'
-        };
-        return createCardArtwork(categoryLabel, colors[seriesKey] || '#e10600');
+        return getFallbackImageByContext(seriesKey, categoryLabel, type, isF1);
       }
 
-      window.handleImgError = function (imgEl, labelText, seriesKey) {
-        if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
-        imgEl.dataset.fallbackApplied = '1';
-        const colors = {
-          f1: '#e10600',
-          f2: '#0090d0',
-          f3: '#ff5500',
-          f1academy: '#c026d3',
-          porsche: '#d92323',
-          other: '#5b21b6'
-        };
-        imgEl.src = createCardArtwork(labelText, colors[seriesKey] || '#e10600');
+      window.handleImgError = function (imgEl, labelText, isF1, seriesKey) {
+        if (!imgEl) return;
+        const step = Number(imgEl.dataset.fallbackStep || '0');
+        if (step === 0) {
+          imgEl.dataset.fallbackStep = '1';
+          imgEl.src = ARTWORK.raceAction;
+          return;
+        }
+        if (step === 1) {
+          imgEl.dataset.fallbackStep = '2';
+          imgEl.src = createSeriesArtwork(labelText, seriesKey, isF1 ? '#e10600' : '#4338ca');
+        }
       };
 
       function formatThaiDateTime(iso) {
@@ -1504,13 +1381,33 @@
       }
 
       function normalizeItem(raw, type) {
-        const seriesKey = getSeriesKey(raw);
-        const categoryName = sanitizeCategoryLabel(raw.series && raw.series.name);
+        const seriesKey = (raw.series && raw.series.key) ? String(raw.series.key).toLowerCase() : 'other';
+        const categoryName = sanitizeCategoryLabel(raw.series && raw.series.name, seriesKey);
         const title = raw.weekend
-          ? `${raw.weekend} - ${raw.session \vert{}\vert{} ''}`.replace(/\s-\s$/, '') : (raw.session \vert{}\vert{} raw.title \vert{}\vert{} 'รายการแข่งขัน'); const startTime = raw.start \vert{}\vert{} raw.date \vert{}\vert{} '';  let embedUrl = ''; if (Array.isArray(raw.feeds) && raw.feeds.length > 0 && raw.feeds[0].embed) { embedUrl = raw.feeds[0].embed; } else if (raw.embed) { embedUrl = raw.embed; } else if (raw.page) { embedUrl = raw.page; }  if (!embedUrl) { embedUrl = ARCHIVE_247_URL; }  return { id: raw.id ?? `${type}-${title}-${startTime}`,
+          ? `${raw.weekend} - ${raw.session || ''}`.replace(/\s-\s$/, '')
+          : (raw.session || raw.title || 'รายการแข่งขัน');
+        const startTime = raw.start || raw.date || '';
+        const isF1 = seriesKey === 'f1' || categoryName.toUpperCase().includes('F1') || categoryName.includes('สูตร 1');
+
+        let embedUrl = '';
+        if (Array.isArray(raw.feeds) && raw.feeds.length > 0 && raw.feeds[0].embed) {
+          embedUrl = raw.feeds[0].embed;
+        } else if (raw.embed) {
+          embedUrl = raw.embed;
+        } else if (raw.page) {
+          embedUrl = raw.page;
+        }
+
+        if (!embedUrl) {
+          embedUrl = ARCHIVE_247_URL;
+        }
+
+        return {
+          id: raw.id ?? `${type}-${title}-${startTime}`,
           type,
           seriesKey,
           categoryName,
+          isF1,
           weekend: raw.weekend || '',
           session: raw.session || '',
           title,
@@ -1518,7 +1415,7 @@
           state: raw.state || (type === 'streams' ? 'live' : (type === 'replays' ? 'replay' : 'upcoming')),
           embedUrl,
           minutes: raw.minutes || null,
-          imageUrl: extractImageUrl(raw, categoryName, seriesKey)
+          imageUrl: extractImageUrl(raw, categoryName, seriesKey, type, isF1)
         };
       }
 
@@ -1553,7 +1450,49 @@
 
         const totalCount = appState.streams.length + appState.schedule.length + appState.replays.length;
         dot.style.background = totalCount > 0 ? '#10b981' : '#f59e0b';
-        statusText.textContent = `F1 FootShop26/27 (${totalCount} รายการ)`;  if (lockedWatch) { const allItems = [...appState.streams, ...appState.replays, ...appState.schedule]; const matched = allItems.find(x => String(x.id) === String(lockedWatch)); if (matched) { openWatchPlayer(matched, true); } else { openWatchPlayer({ id: lockedWatch, title: 'F1 24/7 Archive Live', categoryName: 'อื่นๆ', seriesKey: 'other', start: new Date().toISOString(), state: 'live', embedUrl: ARCHIVE_247_URL }, true); } return; }  updateHeroSection(); renderAllSections(); };  function updateHeroSection() { const hero = document.getElementById('heroSection'); if (lockedCat \vert{}\vert{} lockedWatch) { hero.style.display = 'none'; return; }  const upcoming = appState.schedule.filter(ev => ev.state === 'upcoming'); const nextEv = upcoming[0] \vert{}\vert{} null; const featured = appState.streams[0] \vert{}\vert{} nextEv \vert{}\vert{} appState.replays[0];  if (featured) { const heroImg = document.getElementById('heroBgImg'); heroImg.src = featured.imageUrl; heroImg.onerror = () => handleImgError(heroImg, featured.categoryName, featured.seriesKey);  document.getElementById('heroCategoryBadge').textContent = featured.categoryName; document.getElementById('heroTitle').textContent = featured.title; document.getElementById('heroMeta').textContent = `${formatThaiDateTime(featured.start)} • F1 FootShop26/27`;
+        statusText.textContent = `F1 FootShop26/27 (${totalCount} รายการ)`;
+
+        if (lockedWatch) {
+          const allItems = [...appState.streams, ...appState.replays, ...appState.schedule];
+          const matched = allItems.find(x => String(x.id) === String(lockedWatch));
+          if (matched) {
+            openWatchPlayer(matched, true);
+          } else {
+            openWatchPlayer({
+              id: lockedWatch,
+              title: 'F1 24/7 Archive Live',
+              categoryName: 'อื่นๆ',
+              start: new Date().toISOString(),
+              state: 'live',
+              embedUrl: ARCHIVE_247_URL
+            }, true);
+          }
+          return;
+        }
+
+        updateHeroSection();
+        renderAllSections();
+      };
+
+      function updateHeroSection() {
+        const hero = document.getElementById('heroSection');
+        if (lockedCat || lockedWatch) {
+          hero.style.display = 'none';
+          return;
+        }
+
+        const upcoming = appState.schedule.filter(ev => ev.state === 'upcoming');
+        const nextEv = upcoming[0] || null;
+        const featured = appState.streams[0] || nextEv || appState.replays[0];
+
+        if (featured) {
+          const heroImg = document.getElementById('heroBgImg');
+          heroImg.src = featured.imageUrl || ARTWORK.raceAction;
+          heroImg.onerror = () => handleImgError(heroImg, featured.categoryName, featured.isF1, featured.seriesKey);
+
+          document.getElementById('heroCategoryBadge').textContent = featured.categoryName;
+          document.getElementById('heroTitle').textContent = featured.title;
+          document.getElementById('heroMeta').textContent = `${formatThaiDateTime(featured.start)} • F1 FootShop26/27`;
 
           const stateBadge = document.getElementById('heroStateBadge');
           if (featured.state === 'live') {
@@ -1571,6 +1510,9 @@
           document.getElementById('heroShareBtn').onclick = () => copyWatchLink(featured.id);
           document.getElementById('noticeBar').textContent =
             `${featured.categoryName} • ${featured.title} (${formatThaiDateTime(featured.start)}) — F1 FootShop26/27`;
+        } else {
+          const heroImg = document.getElementById('heroBgImg');
+          heroImg.src = ARTWORK.heroUi;
         }
 
         if (nextEv && nextEv.start) {
@@ -1616,7 +1558,7 @@
         renderStreams();
         renderUpcomingStrip();
         renderSchedule();
-        renderReplaysSeries();
+        renderReplays();
       }
 
       function renderStreams() {
@@ -1629,7 +1571,7 @@
         grid.innerHTML = list.map(item => `
           <article class="media-card">
             <div class="card-thumb-wrap">
-              <img class="card-thumb-img" src="${item.imageUrl}" alt="${item.title}" loading="lazy" onerror="handleImgError(this, '${item.categoryName.replace(/'/g, '')}', '${item.seriesKey}')" />
+              <img class="card-thumb-img" src="${item.imageUrl}" alt="${item.title}" loading="lazy" onerror="handleImgError(this, '${item.categoryName.replace(/'/g, '')}', ${item.isF1}, '${item.seriesKey}')" />
               <div class="card-thumb-top">
                 <span class="cat-chip">${item.categoryName}</span>
                 <span class="pill-badge pill-live">ถ่ายทอดสด</span>
@@ -1641,10 +1583,8 @@
                 <div class="card-title">${item.title}</div>
                 <div class="card-sub">${formatThaiDateTime(item.start)}</div>
               </div>
-              <div>
-                <button type="button" class="btn-card-play" onclick="playItemById('streams', '${item.id}')">
-                  ▶ รับชมสด
-                </button>
+              <div class="card-actions">
+                <button type="button" class="btn-card-play" onclick="playItemById('streams', '${item.id}')">รับชมสด</button>
               </div>
             </div>
           </article>
@@ -1667,7 +1607,7 @@
         strip.innerHTML = list.map(ev => `
           <div class="up-card" onclick="playItemById('schedule', '${ev.id}')">
             <div class="card-thumb-wrap">
-              <img class="card-thumb-img" src="${ev.imageUrl}" alt="${ev.title}" loading="lazy" onerror="handleImgError(this, '${ev.categoryName.replace(/'/g, '')}', '${ev.seriesKey}')" />
+              <img class="card-thumb-img" src="${ev.imageUrl}" alt="${ev.title}" loading="lazy" onerror="handleImgError(this, '${ev.categoryName.replace(/'/g, '')}', ${ev.isF1}, '${ev.seriesKey}')" />
               <div class="card-thumb-top">
                 <span class="cat-chip">${ev.categoryName}</span>
               </div>
@@ -1723,7 +1663,7 @@
           return `
             <div class="day-group">
               <div class="day-group-header">
-                <span>📅 ${formatDayHeader(dayEvents[0].start)}</span>
+                <span>${formatDayHeader(dayEvents[0].start)}</span>
                 <span style="font-size:12px; color:#9ca3af;">${dayEvents.length} รายการ</span>
               </div>
               <div>${rows}</div>
@@ -1732,128 +1672,133 @@
       }
 
       // ==========================================
-      // REPLAY SERIES LOGIC (ระบบแบ่งหมวดหมู่รีเพลย์ตามซีรีส์)
+      // หมวดหมู่รีเพลย์: แสดงเป็นซีรีส์ก่อน ไม่เททั้งหมดในหน้าเดียว
       // ==========================================
-      const SERIES_DEFINITIONS = {
-        f1: { title: 'สูตร 1 (Formula 1)', countText: '51 เซสชัน', color: '#e10600', logo: 'F1', badge: 'FORMULA 1' },
-        f2: { title: 'สูตร 2 (Formula 2)', countText: '20 เซสชัน', color: '#0090d0', logo: 'F2', badge: 'FORMULA 2' },
-        f3: { title: 'สูตร 3 (Formula 3)', countText: '7 เซสชัน', color: '#ff5500', logo: 'F3', badge: 'FORMULA 3' },
-        f1academy: { title: 'เอฟวัน อะคาเดมี (F1 Academy)', countText: '9 เซสชัน', color: '#c026d3', logo: 'F1 ACADEMY', badge: 'WOMEN\'S SERIES' },
-        porsche: { title: 'ปอร์เช่ ซูเปอร์คัพ (Porsche Supercup)', countText: '2 เซสชัน', color: '#d92323', logo: 'PORSCHE', badge: 'SUPERCUP' },
-        other: { title: 'รายการอื่น ๆ', countText: 'รีเพลย์อื่น ๆ', color: '#5b21b6', logo: 'OTHERS', badge: 'MOTORSPORT' }
+      window.selectReplaySeries = function (seriesKey) {
+        appState.selectedReplaySeries = seriesKey;
+        renderReplays();
+        scrollToSection('sec-replays');
       };
 
-      window.switchSeriesView = function (key) {
-        appState.selectedSeriesKey = key;
-
-        // Update tabs active state
-        const btns = document.querySelectorAll('#seriesNavTabs .series-tab-btn');
-        const tabMap = { all: 0, f1: 1, f2: 2, f3: 3, f1academy: 4, porsche: 5, other: 6 };
-        btns.forEach(btn => btn.classList.remove('active'));
-        if (btns[tabMap[key]]) {
-          btns[tabMap[key]].classList.add('active');
-        }
-
-        if (key === 'all') {
-          document.getElementById('seriesViewContainer').style.display = 'block';
-          document.getElementById('seriesDetailView').style.display = 'none';
-          renderSeriesGrid();
-        } else {
-          viewSeriesDetail(key);
-        }
+      window.clearSelectedReplaySeries = function () {
+        appState.selectedReplaySeries = null;
+        renderReplays();
       };
 
-      function renderSeriesGrid() {
-        const list = filterItems(appState.replays);
-        const counts = { f1: 0, f2: 0, f3: 0, f1academy: 0, porsche: 0, other: 0 };
-
-        list.forEach(rp => {
-          if (counts[rp.seriesKey] !== undefined) {
-            counts[rp.seriesKey]++;
-          } else {
-            counts.other++;
-          }
-        });
-
-        const grid = document.getElementById('seriesGridBoxes');
-        const seriesKeys = ['f1', 'f2', 'f3', 'f1academy', 'porsche', 'other'];
-
-        grid.innerHTML = seriesKeys.map(k => {
-          const def = SERIES_DEFINITIONS[k];
-          const actualCount = counts[k];
-          const countLabel = actualCount > 0 ? `${actualCount} รายการ` : 'ยังไม่มีรีเพลย์';
-
-          return `
-            <div class="series-box-card" style="--accent-color: ${def.color};" onclick="switchSeriesView('${k}')">
-              <div class="series-box-logo-area" style="border-top: 3px solid ${def.color};">
-                <span class="series-logo-text" style="color: ${def.color}; text-shadow: 0 0 10px rgba(255,255,255,0.05);">${def.logo}</span>
-              </div>
-              <div class="series-box-info">
-                <span class="series-box-badge">${def.badge}</span>
-                <h4 class="series-box-title">${def.title}</h4>
-                <span class="series-box-count">${countLabel} (${def.countText})</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      window.viewSeriesDetail = function (key) {
-        const def = SERIES_DEFINITIONS[key];
-        document.getElementById('seriesViewContainer').style.display = 'none';
-        document.getElementById('seriesDetailView').style.display = 'block';
-
-        const titleEl = document.getElementById('seriesDetailTitle');
-        titleEl.innerHTML = `<span style="color: ${def.color || '#fff'}; font-weight: 900;">${def.logo}</span> •${def.title}`;
-
+      function renderReplays() {
         const grid = document.getElementById('replaysGrid');
-        const allFiltered = filterItems(appState.replays);
-        const seriesItems = allFiltered.filter(rp => rp.seriesKey === key);
+        const sectionTitle = document.getElementById('replaysSectionTitle');
+        const backBtn = document.getElementById('btnBackToSeries');
+        const filtered = filterItems(appState.replays);
 
-        if (seriesItems.length === 0) {
-          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">ยังไม่มีรายการรีเพลย์ในหมวดหมู่นี้</div>`;
+        if (filtered.length === 0) {
+          backBtn.style.display = 'none';
+          sectionTitle.textContent = 'รีเพลย์ • ซีรีส์';
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">ยังไม่มีรายการรีเพลย์</div>`;
           return;
         }
 
-        grid.innerHTML = seriesItems.map(rp => `
-          <article class="media-card">
-            <div class="card-thumb-wrap">
-              <img class="card-thumb-img" src="${rp.imageUrl}" alt="${rp.title}" loading="lazy" onerror="handleImgError(this, '${rp.categoryName.replace(/'/g, '')}', '${rp.seriesKey}')" />
-              <div class="card-thumb-top">
-                <span class="cat-chip" style="background: rgba(0,0,0,0.6); border-color: ${def.color};">${rp.categoryName}</span>
-                <span class="pill-badge pill-replay">รีเพลย์</span>
+        // จัดกลุ่มตามซีรีส์
+        const seriesMap = new Map();
+        filtered.forEach(rp => {
+          const key = rp.seriesKey || 'other';
+          if (!seriesMap.has(key)) {
+            seriesMap.set(key, {
+              seriesKey: key,
+              categoryName: rp.categoryName,
+              isF1: rp.isF1,
+              items: [],
+              coverImage: createSeriesArtwork(rp.categoryName, key, rp.isF1 ? '#e10600' : '#4338ca')
+            });
+          }
+          seriesMap.get(key).items.push(rp);
+        });
+
+        // ถ้าผู้ใช้เลือกดูซีรีส์ใดซีรีส์หนึ่ง หรือกำลังพิมพ์ค้นหา -> แสดงเฉพาะรายการของซีรีส์นั้น
+        const activeSeriesKey = appState.selectedReplaySeries;
+        const hasSearch = appState.search.trim().length > 0;
+
+        if (activeSeriesKey && seriesMap.has(activeSeriesKey)) {
+          const group = seriesMap.get(activeSeriesKey);
+          backBtn.style.display = 'inline-flex';
+          sectionTitle.textContent = `รีเพลย์ • ${group.categoryName} (${group.items.length} รายการ)`;
+
+          grid.innerHTML = group.items.map(rp => `
+            <article class="media-card">
+              <div class="card-thumb-wrap">
+                <img class="card-thumb-img" src="${rp.imageUrl}" alt="${rp.title}" loading="lazy" onerror="handleImgError(this, '${rp.categoryName.replace(/'/g, '')}', ${rp.isF1}, '${rp.seriesKey}')" />
+                <div class="card-thumb-top">
+                  <span class="cat-chip">${rp.categoryName}</span>
+                  <span class="pill-badge pill-replay">รีเพลย์</span>
+                </div>
+                <div class="card-thumb-bottom">${rp.minutes ? rp.minutes + ' นาที' : 'VOD'}</div>
               </div>
-              <div class="card-thumb-bottom">${rp.minutes ? rp.minutes + ' นาที' : 'VOD'}</div>
+              <div class="card-body">
+                <div>
+                  <div class="card-title">${rp.title}</div>
+                  <div class="card-sub">${formatThaiDateTime(rp.start)}</div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-card-play replay-btn" onclick="playItemById('replays', '${rp.id}')">ดูย้อนหลัง</button>
+                </div>
+              </div>
+            </article>
+          `).join('');
+          return;
+        }
+
+        if (hasSearch) {
+          backBtn.style.display = 'none';
+          sectionTitle.textContent = `ผลการค้นหารีเพลย์ (${filtered.length} รายการ)`;
+          grid.innerHTML = filtered.map(rp => `
+            <article class="media-card">
+              <div class="card-thumb-wrap">
+                <img class="card-thumb-img" src="${rp.imageUrl}" alt="${rp.title}" loading="lazy" onerror="handleImgError(this, '${rp.categoryName.replace(/'/g, '')}', ${rp.isF1}, '${rp.seriesKey}')" />
+                <div class="card-thumb-top">
+                  <span class="cat-chip">${rp.categoryName}</span>
+                  <span class="pill-badge pill-replay">รีเพลย์</span>
+                </div>
+                <div class="card-thumb-bottom">${rp.minutes ? rp.minutes + ' นาที' : 'VOD'}</div>
+              </div>
+              <div class="card-body">
+                <div>
+                  <div class="card-title">${rp.title}</div>
+                  <div class="card-sub">${formatThaiDateTime(rp.start)}</div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-card-play replay-btn" onclick="playItemById('replays', '${rp.id}')">ดูย้อนหลัง</button>
+                </div>
+              </div>
+            </article>
+          `).join('');
+          return;
+        }
+
+        // มุมมองหลัก: แสดงเป็นการ์ดซีรีส์ (เหมือนเว็บต้นฉบับ) ไม่แสดงรายการย้อนหลังทั้งหมดในหน้าเดียว
+        backBtn.style.display = 'none';
+        sectionTitle.textContent = `รีเพลย์ • ซีรีส์ (${seriesMap.size} ซีรีส์)`;
+
+        const seriesList = Array.from(seriesMap.values());
+        grid.innerHTML = seriesList.map(s => `
+          <article class="series-card" onclick="selectReplaySeries('${s.seriesKey}')">
+            <div class="card-thumb-wrap">
+              <img class="card-thumb-img" src="${s.coverImage}" alt="${s.categoryName}" loading="lazy" />
+              <div class="card-thumb-top">
+                <span class="series-badge-tag">ซีรีส์รีเพลย์</span>
+              </div>
+              <div class="card-thumb-bottom">${s.items.length} รายการ</div>
             </div>
             <div class="card-body">
               <div>
-                <div class="card-title">${rp.title}</div>
-                <div class="card-sub">${formatThaiDateTime(rp.start)}</div>
+                <div class="card-title">${s.categoryName}</div>
+                <div class="card-sub">คลิกเพื่อดูรายการย้อนหลังของซีรีส์นี้</div>
               </div>
-              <div>
-                <button type="button" class="btn-card-play" style="background: ${def.color};" onclick="playItemById('replays', '${rp.id}')">
-                  📺 ดูย้อนหลัง
-                </button>
+              <div class="card-actions">
+                <button type="button" class="btn-card-play replay-btn">เปิดซีรีส์ (${s.items.length})</button>
               </div>
             </div>
           </article>
         `).join('');
-      };
-
-      window.backToSeriesGrid = function () {
-        switchSeriesView('all');
-      };
-
-      function renderReplays() {
-        if (appState.selectedSeriesKey === 'all') {
-          renderSeriesGrid();
-        } else {
-          viewSeriesDetail(appState.selectedSeriesKey);
-        }
-      }
-
-      function renderReplaysSeries() {
-        renderSeriesGrid();
       }
 
       window.playItemById = function (group, id) {
@@ -1889,7 +1834,7 @@
 
         catEl.textContent = item.categoryName || 'อื่นๆ';
         titleEl.textContent = item.title;
-        subEl.textContent = `${item.categoryName \vert{}\vert{} 'อื่นๆ'} • ${formatThaiDateTime(item.start)} • F1 FootShop26/27`;
+        subEl.textContent = `${item.categoryName || 'อื่นๆ'} • ${formatThaiDateTime(item.start)} • F1 FootShop26/27`;
         shareBtn.onclick = () => copyWatchLink(item.id);
 
         const streamSrc = item.embedUrl || ARCHIVE_247_URL;
@@ -1900,4 +1845,87 @@
           </div>`;
 
         stage.innerHTML = `${creditHtml}
-          <iframe id="playerIframe" src="${streamSrc}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allow
+          <iframe id="playerIframe" src="${streamSrc}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe>`;
+
+        if (!isSingleMatchLocked) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        const section = document.getElementById('watchSection');
+        const btn = document.getElementById('btnFullscreen');
+        appState.isFullscreen = !appState.isFullscreen;
+
+        if (appState.isFullscreen) {
+          section.classList.add('is-fullscreen');
+          btn.textContent = 'ออกจากเต็มจอ';
+          if (section.requestFullscreen) section.requestFullscreen().catch(() => {});
+        } else {
+          section.classList.remove('is-fullscreen');
+          btn.textContent = 'เต็มจอ';
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && appState.isFullscreen) {
+          appState.isFullscreen = false;
+          document.getElementById('watchSection').classList.remove('is-fullscreen');
+          document.getElementById('btnFullscreen').textContent = 'เต็มจอ';
+        }
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        appState.search = e.target.value;
+        renderAllSections();
+      });
+
+      function applyViewLocks() {
+        const lockBanner = document.getElementById('lockBanner');
+        const lockTitle = document.getElementById('lockBannerTitle');
+        const lockSub = document.getElementById('lockBannerSub');
+        const secStreams = document.getElementById('sec-streams');
+        const secUpcoming = document.getElementById('sec-upcoming');
+        const secSchedule = document.getElementById('sec-schedule');
+        const secReplays = document.getElementById('sec-replays');
+        const heroSection = document.getElementById('heroSection');
+        const noticeBar = document.getElementById('noticeBar');
+        const topNavLinks = document.getElementById('topNavLinks');
+
+        if (lockedWatch) {
+          lockBanner.classList.add('active');
+          lockTitle.textContent = 'ลิงก์รับชมเฉพาะคู่ • F1 FootShop26/27';
+          lockSub.textContent = 'ดูได้เฉพาะคู่ที่ได้รับลิงก์นี้เท่านั้น';
+          heroSection.style.display = 'none';
+          noticeBar.style.display = 'none';
+          topNavLinks.style.display = 'none';
+          secStreams.style.display = 'none';
+          secUpcoming.style.display = 'none';
+          secSchedule.style.display = 'none';
+          secReplays.style.display = 'none';
+        } else if (lockedCat && ['streams', 'schedule', 'replays'].includes(lockedCat)) {
+          const labels = {
+            streams: 'ถ่ายทอดสด',
+            schedule: 'ตารางแข่ง',
+            replays: 'รีเพลย์'
+          };
+          lockBanner.classList.add('active');
+          lockTitle.textContent = `รับชมเฉพาะหมวด: ${labels[lockedCat]} • F1 FootShop26/27`;
+          lockSub.textContent = 'แสดงเฉพาะหมวดหมู่ที่ได้รับลิงก์';
+          heroSection.style.display = 'none';
+          topNavLinks.style.display = 'none';
+          secUpcoming.style.display = 'none';
+          secStreams.style.display = lockedCat === 'streams' ? 'block' : 'none';
+          secSchedule.style.display = lockedCat === 'schedule' ? 'block' : 'none';
+          secReplays.style.display = lockedCat === 'replays' ? 'block' : 'none';
+        }
+      }
+
+      setupManifest();
+      applyViewLocks();
+      refreshAllData();
+    })();
+  </script>
+</body>
+</html>
