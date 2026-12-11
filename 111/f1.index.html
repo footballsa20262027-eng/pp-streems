@@ -12,11 +12,11 @@
   <style>
     :root {
       --bg-body: #09080f;
-      --bg-nav: #0d0b16;
-      --bg-card: #131120;
-      --bg-card-hover: #1a172b;
-      --bg-panel: #161324;
-      --border: #26223a;
+      --bg-nav: #0c0a14;
+      --bg-card: #141122;
+      --bg-card-hover: #1c1830;
+      --bg-panel: #171428;
+      --border: #27223d;
       --text-main: #f8fafc;
       --text-sub: #9ca3af;
       --accent-red: #e11d48;
@@ -26,6 +26,7 @@
       --discord-hover: #4752c4;
       --green: #10b981;
       --amber: #f59e0b;
+      --cyan: #38bdf8;
     }
 
     * {
@@ -46,7 +47,7 @@
 
     /* Navbar */
     .navbar {
-      background: rgba(13, 11, 22, 0.96);
+      background: rgba(12, 10, 20, 0.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -87,7 +88,6 @@
       font-size: 17px;
       font-weight: 800;
       color: #fff;
-      letter-spacing: 0.3px;
     }
 
     .brand-sub {
@@ -205,13 +205,13 @@
       background: var(--accent-red-hover);
     }
 
-    /* Notice Bar */
+    /* Notice Bar (เหมือนแถบแจ้งเตือนสีเหลืองเว็บหลัก) */
     .notice-bar {
       background: #f59e0b;
       color: #111827;
       padding: 7px 16px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
     }
 
@@ -380,7 +380,6 @@
       border: 0;
     }
 
-    /* Website Logo & Name Credit on Video */
     .player-credit-badge {
       position: absolute;
       top: 14px;
@@ -466,27 +465,27 @@
     }
 
     .cat-chip {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
+      background: rgba(124, 58, 237, 0.25);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ede9fe;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 6px;
     }
 
-    /* Featured Hero Section */
+    /* Featured Hero Banner (สไตล์แบนเนอร์ใหญ่ด้านบนเหมือนเว็บหลัก) */
     .hero-banner {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
       margin-bottom: 28px;
-      min-height: 280px;
+      min-height: 310px;
       display: flex;
       align-items: flex-end;
-      background: #120f1e;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      background: #120f20;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
     }
 
     .hero-bg-img {
@@ -495,15 +494,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.45;
+      opacity: 0.72;
     }
 
     .hero-overlay {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 24px;
-      background: linear-gradient(0deg, rgba(9, 8, 15, 0.96) 10%, rgba(9, 8, 15, 0.55) 65%, rgba(9, 8, 15, 0.25) 100%);
+      padding: 28px 24px;
+      background: linear-gradient(90deg, rgba(9, 8, 15, 0.92) 0%, rgba(9, 8, 15, 0.65) 55%, rgba(9, 8, 15, 0.35) 100%);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -516,17 +515,17 @@
     }
 
     .hero-title {
-      font-size: 27px;
+      font-size: 32px;
       font-weight: 900;
       color: #fff;
       margin: 8px 0 6px;
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     .hero-meta {
       font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 14px;
+      color: #e2e8f0;
+      margin-bottom: 16px;
     }
 
     .hero-actions {
@@ -552,9 +551,9 @@
     }
 
     .btn-secondary-dark {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 9px 15px;
       border-radius: 10px;
       font-size: 13px;
@@ -563,12 +562,12 @@
     }
 
     .hero-timer-card {
-      background: rgba(13, 11, 22, 0.88);
+      background: rgba(12, 10, 20, 0.88);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 20px;
       text-align: center;
-      min-width: 210px;
+      min-width: 215px;
     }
 
     .hero-timer-label {
@@ -626,7 +625,30 @@
       display: inline-block;
     }
 
-    /* Cards */
+    /* Upcoming Strip (เหมือนแถว "ขึ้นมา" บนเว็บหลัก) */
+    .upcoming-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .up-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .up-card:hover {
+      transform: translateY(-2px);
+      border-color: #453d6b;
+      background: var(--bg-card-hover);
+    }
+
+    /* Cards with Match Image */
     .grid-cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -646,7 +668,7 @@
 
     .media-card:hover {
       transform: translateY(-2px);
-      border-color: #3b3559;
+      border-color: #453d6b;
       background: var(--bg-card-hover);
     }
 
@@ -654,7 +676,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #171426;
+      background: #181428;
       overflow: hidden;
     }
 
@@ -674,18 +696,20 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      pointer-events: none;
     }
 
     .card-thumb-bottom {
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.82);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 5px;
+      pointer-events: none;
     }
 
     .card-body {
@@ -733,15 +757,15 @@
     }
 
     .btn-card-play.replay-btn {
-      background: #1f1c33;
-      border: 1px solid #322d4d;
+      background: #201c36;
+      border: 1px solid #352f54;
     }
 
     .btn-card-play.replay-btn:hover {
-      background: #2c2747;
+      background: #2d274a;
     }
 
-    /* Grouped Schedule */
+    /* Grouped Schedule (เหมือนตารางวันต่อวันในภาพ 330-331) */
     .schedule-days {
       display: flex;
       flex-direction: column;
@@ -756,7 +780,7 @@
     }
 
     .day-group-header {
-      background: #181529;
+      background: #181429;
       padding: 10px 16px;
       font-size: 13px;
       font-weight: 800;
@@ -819,7 +843,7 @@
     }
 
     .btn-row-watch {
-      background: #1f1c33;
+      background: #201c36;
       color: #fff;
       border: 1px solid var(--border);
       padding: 5px 11px;
@@ -899,20 +923,20 @@
         display: none;
       }
       .hero-title {
-        font-size: 21px;
+        font-size: 22px;
       }
       .hero-timer-card {
         width: 100%;
       }
       .schedule-title {
-        max-width: 170px;
+        max-width: 165px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navbar (เหมือนกันทั้งหน้าหลักและหน้าดูวิดีโอ) -->
+  <!-- Top Navbar -->
   <nav class="navbar">
     <div class="nav-inner">
       <div class="brand-box" onclick="resetToHome()">
@@ -928,6 +952,7 @@
 
       <div class="nav-links" id="topNavLinks">
         <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-streams')">ถ่ายทอดสด</button>
+        <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-upcoming')">ขึ้นมา</button>
         <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-schedule')">ตารางแข่ง</button>
         <button type="button" class="nav-link-btn" onclick="scrollToSection('sec-replays')">รีเพลย์</button>
       </div>
@@ -993,7 +1018,6 @@
           <div class="watch-sub" id="watchSub">-</div>
         </div>
 
-        <!-- เหลือเฉพาะปุ่ม เข้าร่วมดิสคอร์ด, เต็มจอ และติดตั้งแอป -->
         <div class="watch-actions">
           <a href="https://discord.gg/5FC6pMDnAe" target="_blank" rel="noopener noreferrer" class="btn-discord">
             เข้าร่วมดิสคอร์ด
@@ -1012,13 +1036,13 @@
       </div>
     </section>
 
-    <!-- Featured Hero Section -->
+    <!-- Featured Hero Banner -->
     <section class="hero-banner" id="heroSection">
       <img id="heroBgImg" class="hero-bg-img" src="" alt="F1 FootShop26/27" />
       <div class="hero-overlay">
         <div class="hero-content">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <span class="pill-badge pill-upcoming" id="heroStateBadge">รายการแนะนำ</span>
+            <span class="pill-badge pill-upcoming" id="heroStateBadge">เซสชันถัดไป</span>
             <span class="cat-chip" id="heroCategoryBadge">อื่นๆ</span>
           </div>
           <h1 class="hero-title" id="heroTitle">F1 FootShop26/27</h1>
@@ -1058,10 +1082,20 @@
       </div>
     </section>
 
-    <!-- 2. Race Schedule -->
+    <!-- 2. Upcoming Strip (แถว "ขึ้นมา" พร้อมรูปแมตช์แข่ง) -->
+    <section class="section-block" id="sec-upcoming">
+      <div class="section-header">
+        <h2 class="section-title">ขึ้นมา</h2>
+      </div>
+      <div class="upcoming-strip" id="upcomingStrip">
+        <div class="empty-state" style="grid-column:1/-1;">กำลังโหลดรายการถัดไป...</div>
+      </div>
+    </section>
+
+    <!-- 3. Race Schedule -->
     <section class="section-block" id="sec-schedule">
       <div class="section-header">
-        <h2 class="section-title">ตารางการแข่งขัน</h2>
+        <h2 class="section-title">กิจกรรมที่จะเกิดขึ้น</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="btn-install" style="padding:6px 12px; font-size:12px;" onclick="triggerInstallApp()">ติดตั้งแอป</button>
           <a href="https://discord.gg/5FC6pMDnAe" target="_blank" rel="noopener noreferrer" class="btn-discord" style="padding:6px 12px; font-size:12px;">
@@ -1075,7 +1109,7 @@
       </div>
     </section>
 
-    <!-- 3. Replays -->
+    <!-- 4. Replays -->
     <section class="section-block" id="sec-replays">
       <div class="section-header">
         <h2 class="section-title">รีเพลย์ล่าสุด</h2>
@@ -1115,6 +1149,7 @@
   <script>
     (function () {
       const DISCORD_INVITE = 'https://discord.gg/5FC6pMDnAe';
+      const ORIGIN_HOST = 'https://racinglap.net';
       const ADMIN_KEY = '260643';
 
       // ==========================================
@@ -1145,9 +1180,6 @@
         nextTargetTime: null
       };
 
-      // ==========================================
-      // PWA Manifest & Install Trigger
-      // ==========================================
       function createLogoSvgDataUrl() {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
           <rect width="512" height="512" rx="96" fill="#0d0b16"/>
@@ -1239,7 +1271,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      // หากหมวดไม่ได้ระบุหรือเป็นค่าทั่วไป ให้แสดงเป็น "อื่นๆ"
       function sanitizeCategoryLabel(rawName) {
         if (!rawName || typeof rawName !== 'string') return 'อื่นๆ';
         const trimmed = rawName.trim();
@@ -1249,13 +1280,26 @@
         return trimmed;
       }
 
+      function normalizeAssetUrl(u) {
+        if (!u || typeof u !== 'string') return '';
+        const clean = u.trim();
+        if (!clean) return '';
+        if (clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('data:')) {
+          return clean;
+        }
+        if (clean.startsWith('//')) {
+          return 'https:' + clean;
+        }
+        return ORIGIN_HOST + (clean.startsWith('/') ? clean : '/' + clean);
+      }
+
       function createFallbackArtwork(labelText, accentColor) {
         const safeLabel = String(labelText || 'อื่นๆ').slice(0, 22);
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1b152c"/>
-              <stop offset="55%" stop-color="#0e0c18"/>
+              <stop offset="0%" stop-color="#1e1733"/>
+              <stop offset="55%" stop-color="#0e0b1a"/>
               <stop offset="100%" stop-color="${accentColor || '#e11d48'}"/>
             </linearGradient>
           </defs>
@@ -1268,7 +1312,10 @@
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
+      // กวาดหารูปภาพจากทุกฟิลด์ที่เป็นไปได้ใน JSON ของ API
       function extractImageUrl(raw, categoryLabel, isF1) {
+        const s = raw.series || {};
+        const firstFeed = Array.isArray(raw.feeds) && raw.feeds.length > 0 ? raw.feeds[0] : {};
         const candidates = [
           raw.image,
           raw.thumbnail,
@@ -1277,15 +1324,36 @@
           raw.banner,
           raw.cover,
           raw.artwork,
-          raw.series && raw.series.image,
-          raw.series && raw.series.logo,
-          raw.series && raw.series.banner
-        ].filter(Boolean);
+          raw.img,
+          raw.photo,
+          raw.preview,
+          raw.track_image,
+          raw.circuit_image,
+          raw.weekend_image,
+          raw.session_image,
+          s.image,
+          s.logo,
+          s.banner,
+          s.thumb,
+          s.icon,
+          firstFeed.image,
+          firstFeed.thumbnail,
+          firstFeed.poster
+        ];
 
-        const found = candidates.find(u => typeof u === 'string' && u.trim().length > 0);
-        if (found) return found.trim();
+        for (const c of candidates) {
+          const norm = normalizeAssetUrl(c);
+          if (norm) return norm;
+        }
         return createFallbackArtwork(categoryLabel, isF1 ? '#e10600' : '#4338ca');
       }
+
+      // สร้าง attribute onerror เพื่อให้ถอยกลับเป็นรูปสำรองอัตโนมัติถ้าโหลดรูปต้นทางไม่ขึ้น
+      window.handleImgError = function (imgEl, labelText, isF1) {
+        if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.src = createFallbackArtwork(labelText, isF1 ? '#e10600' : '#4338ca');
+      };
 
       function formatThaiDateTime(iso) {
         if (!iso) return '-';
@@ -1387,7 +1455,6 @@
         dot.style.background = totalCount > 0 ? '#10b981' : '#f59e0b';
         statusText.textContent = `F1 FootShop26/27 (${totalCount} รายการ)`;
 
-        // โหมดแชร์เฉพาะคู่ (?watch=ID) -> แสดงเฉพาะคู่ที่แชร์มาเท่านั้น
         if (lockedWatch) {
           const allItems = [...appState.streams, ...appState.replays, ...appState.schedule];
           const matched = allItems.find(x => String(x.id) === String(lockedWatch));
@@ -1423,7 +1490,10 @@
         const featured = appState.streams[0] || nextEv || appState.replays[0];
 
         if (featured) {
-          document.getElementById('heroBgImg').src = featured.imageUrl;
+          const heroImg = document.getElementById('heroBgImg');
+          heroImg.src = featured.imageUrl;
+          heroImg.onerror = () => handleImgError(heroImg, featured.categoryName, featured.isF1);
+
           document.getElementById('heroCategoryBadge').textContent = featured.categoryName;
           document.getElementById('heroTitle').textContent = featured.title;
           document.getElementById('heroMeta').textContent = `${formatThaiDateTime(featured.start)} • F1 FootShop26/27`;
@@ -1487,6 +1557,7 @@
 
       function renderAllSections() {
         renderStreams();
+        renderUpcomingStrip();
         renderSchedule();
         renderReplays();
       }
@@ -1501,7 +1572,7 @@
         grid.innerHTML = list.map(item => `
           <article class="media-card">
             <div class="card-thumb-wrap">
-              <img class="card-thumb-img" src="${item.imageUrl}" alt="${item.title}" loading="lazy" />
+              <img class="card-thumb-img" src="${item.imageUrl}" alt="${item.title}" loading="lazy" onerror="handleImgError(this, '${item.categoryName.replace(/'/g, '')}', ${item.isF1})" />
               <div class="card-thumb-top">
                 <span class="cat-chip">${item.categoryName}</span>
                 <span class="pill-badge pill-live">ถ่ายทอดสด</span>
@@ -1519,6 +1590,36 @@
               </div>
             </div>
           </article>
+        `).join('');
+      }
+
+      function renderUpcomingStrip() {
+        const sec = document.getElementById('sec-upcoming');
+        const strip = document.getElementById('upcomingStrip');
+        if (lockedCat || lockedWatch) {
+          sec.style.display = 'none';
+          return;
+        }
+        sec.style.display = 'block';
+        const list = filterItems(appState.schedule).slice(0, 4);
+        if (list.length === 0) {
+          strip.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">ไม่มีรายการถัดไป</div>`;
+          return;
+        }
+        strip.innerHTML = list.map(ev => `
+          <div class="up-card" onclick="playItemById('schedule', '${ev.id}')">
+            <div class="card-thumb-wrap">
+              <img class="card-thumb-img" src="${ev.imageUrl}" alt="${ev.title}" loading="lazy" onerror="handleImgError(this, '${ev.categoryName.replace(/'/g, '')}', ${ev.isF1})" />
+              <div class="card-thumb-top">
+                <span class="cat-chip">${ev.categoryName}</span>
+              </div>
+              <div class="card-thumb-bottom">${formatShortTime(ev.start)}</div>
+            </div>
+            <div style="padding:10px 12px;">
+              <div class="card-title" style="font-size:13px;">${ev.title}</div>
+              <div class="card-sub">${formatThaiDateTime(ev.start)}</div>
+            </div>
+          </div>
         `).join('');
       }
 
@@ -1583,7 +1684,7 @@
         grid.innerHTML = list.map(rp => `
           <article class="media-card">
             <div class="card-thumb-wrap">
-              <img class="card-thumb-img" src="${rp.imageUrl}" alt="${rp.title}" loading="lazy" />
+              <img class="card-thumb-img" src="${rp.imageUrl}" alt="${rp.title}" loading="lazy" onerror="handleImgError(this, '${rp.categoryName.replace(/'/g, '')}', ${rp.isF1})" />
               <div class="card-thumb-top">
                 <span class="cat-chip">${rp.categoryName}</span>
                 <span class="pill-badge pill-replay">รีเพลย์</span>
@@ -1698,6 +1799,7 @@
         const lockTitle = document.getElementById('lockBannerTitle');
         const lockSub = document.getElementById('lockBannerSub');
         const secStreams = document.getElementById('sec-streams');
+        const secUpcoming = document.getElementById('sec-upcoming');
         const secSchedule = document.getElementById('sec-schedule');
         const secReplays = document.getElementById('sec-replays');
         const heroSection = document.getElementById('heroSection');
@@ -1712,6 +1814,7 @@
           noticeBar.style.display = 'none';
           topNavLinks.style.display = 'none';
           secStreams.style.display = 'none';
+          secUpcoming.style.display = 'none';
           secSchedule.style.display = 'none';
           secReplays.style.display = 'none';
         } else if (lockedCat && ['streams', 'schedule', 'replays'].includes(lockedCat)) {
@@ -1725,6 +1828,7 @@
           lockSub.textContent = 'แสดงเฉพาะหมวดหมู่ที่ได้รับลิงก์';
           heroSection.style.display = 'none';
           topNavLinks.style.display = 'none';
+          secUpcoming.style.display = 'none';
           secStreams.style.display = lockedCat === 'streams' ? 'block' : 'none';
           secSchedule.style.display = lockedCat === 'schedule' ? 'block' : 'none';
           secReplays.style.display = lockedCat === 'replays' ? 'block' : 'none';
